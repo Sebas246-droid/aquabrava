@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 15:37-0600\n"
+"POT-Creation-Date: 2026-12-01 15:53-0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,11 +18,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: config/settings.py:91
+#: config/settings.py:93
 msgid "Español"
 msgstr "Español"
 
-#: config/settings.py:91
+#: config/settings.py:93
 msgid "English"
 msgstr "English"
 
@@ -30,31 +30,35 @@ msgstr "English"
 msgid "Cuéntanos qué tienes en mente…"
 msgstr "Tell us what you have in mind…"
 
-#: core/models.py:93
+#: core/models.py:143
 msgid "experiencia"
 msgstr "experience"
 
-#: core/models.py:94
+#: core/models.py:144
+msgid "paquete"
+msgstr "package"
+
+#: core/models.py:145
 msgid "nombre"
 msgstr "name"
 
-#: core/models.py:95
+#: core/models.py:146
 msgid "correo"
 msgstr "email"
 
-#: core/models.py:96
+#: core/models.py:147
 msgid "teléfono / WhatsApp"
 msgstr "phone / WhatsApp"
 
-#: core/models.py:97
+#: core/models.py:148
 msgid "fecha deseada"
 msgstr "preferred date"
 
-#: core/models.py:98
+#: core/models.py:149
 msgid "personas"
 msgstr "guests"
 
-#: core/models.py:99
+#: core/models.py:150
 msgid "mensaje"
 msgstr "message"
 
@@ -67,22 +71,31 @@ msgid "experiencias/<slug:slug>/"
 msgstr "experiences/<slug:slug>/"
 
 #: core/urls.py:13
+msgid "paquetes/"
+msgstr "packages/"
+
+#: core/urls.py:14
+#| msgid "guias/<slug:slug>/"
+msgid "paquetes/<slug:slug>/"
+msgstr "packages/<slug:slug>/"
+
+#: core/urls.py:15
 msgid "guias/"
 msgstr "guides/"
 
-#: core/urls.py:14
+#: core/urls.py:16
 msgid "guias/<slug:slug>/"
 msgstr "guides/<slug:slug>/"
 
-#: core/urls.py:15
+#: core/urls.py:17
 msgid "nosotros/"
 msgstr "about/"
 
-#: core/urls.py:16
+#: core/urls.py:18
 msgid "contacto/"
 msgstr "contact/"
 
-#: core/views.py:29
+#: core/views.py:31
 #, python-format
 msgid ""
 "Gracias, %(name)s. Recibimos tu solicitud y te contactaremos muy pronto."
@@ -90,22 +103,28 @@ msgstr ""
 "Thank you, %(name)s. We received your request and will be in touch very "
 "soon."
 
-#: core/views.py:48
+#: core/views.py:54
 msgid "Hola Aqua Brava, quiero planear una experiencia en Yucatán."
 msgstr "Hi Aqua Brava, I'd like to plan an experience in Yucatán."
 
-#: core/views.py:77
+#: core/views.py:83
 #, python-format
 msgid "Hola Aqua Brava, me interesa: %(title)s."
 msgstr "Hi Aqua Brava, I'm interested in: %(title)s."
 
-#: core/views.py:94
+#: core/views.py:104
+#, python-format
+#| msgid "Hola Aqua Brava, me interesa: %(title)s."
+msgid "Hola Aqua Brava, me interesa el paquete: %(title)s."
+msgstr "Hi Aqua Brava, I'm interested in the package: %(title)s."
+
+#: core/views.py:121
 #, python-format
 msgid "Hola Aqua Brava, leí la guía «%(title)s» y quiero más información."
 msgstr ""
 "Hi Aqua Brava, I read the guide “%(title)s” and would like more information."
 
-#: core/views.py:110
+#: core/views.py:137
 msgid "Hola Aqua Brava, quiero más información."
 msgstr "Hi Aqua Brava, I'd like more information."
 
@@ -141,35 +160,41 @@ msgstr ""
 msgid "Experiencias privadas en el mar de Yucatán."
 msgstr "Private experiences on the Yucatán coast."
 
-#: templates/base.html:28 templates/base.html:56
+#: templates/base.html:28 templates/base.html:57
 #: templates/core/experience_list.html:3 templates/core/experience_list.html:7
 #: templates/core/guide_detail.html:47
 msgid "Experiencias"
 msgstr "Experiences"
 
-#: templates/base.html:30
+#: templates/base.html:30 templates/base.html:62 templates/core/home.html:75
+#: templates/core/package_detail.html:13 templates/core/package_list.html:3
+#: templates/core/package_list.html:8
+msgid "Paquetes"
+msgstr "Packages"
+
+#: templates/base.html:31
 msgid "Guías"
 msgstr "Guides"
 
-#: templates/base.html:31 templates/base.html:62 templates/core/about.html:3
+#: templates/base.html:32 templates/base.html:64 templates/core/about.html:3
 #: templates/core/about.html:7
 msgid "Nosotros"
 msgstr "About"
 
-#: templates/base.html:32 templates/base.html:63 templates/core/contact.html:3
+#: templates/base.html:33 templates/base.html:65 templates/core/contact.html:3
 #: templates/core/contact.html:7
 msgid "Contacto"
 msgstr "Contact"
 
-#: templates/base.html:36
+#: templates/base.html:37
 msgid "Reservar"
 msgstr "Book now"
 
-#: templates/base.html:37
+#: templates/base.html:38
 msgid "Abrir menú"
 msgstr "Open menu"
 
-#: templates/base.html:53
+#: templates/base.html:54
 msgid ""
 "En el mar de Yucatán. Experiencias privadas diseñadas por gente local que "
 "vive el mar todos los días."
@@ -177,25 +202,25 @@ msgstr ""
 "On the Yucatán sea. Private experiences designed by locals who live the "
 "ocean every day."
 
-#: templates/base.html:61 templates/core/guide_detail.html:9
+#: templates/base.html:63 templates/core/guide_detail.html:9
 #: templates/core/guide_list.html:3 templates/core/guide_list.html:8
-#: templates/core/home.html:105
+#: templates/core/home.html:120
 msgid "Guías de viaje"
 msgstr "Travel guides"
 
-#: templates/base.html:67
+#: templates/base.html:69
 msgid "Hablemos"
 msgstr "Let's talk"
 
-#: templates/base.html:74
+#: templates/base.html:76
 msgid "Todos los derechos reservados."
 msgstr "All rights reserved."
 
-#: templates/base.html:75
+#: templates/base.html:77
 msgid "Hecho en Yucatán, México"
 msgstr "Made in Yucatán, Mexico"
 
-#: templates/base.html:79
+#: templates/base.html:81
 msgid "Escríbenos por WhatsApp"
 msgstr "Message us on WhatsApp"
 
@@ -304,34 +329,43 @@ msgid "Base"
 msgstr "Based in"
 
 #: templates/core/experience_detail.html:20
+#: templates/core/package_detail.html:23
 msgid "Duración"
 msgstr "Duration"
 
 #: templates/core/experience_detail.html:21
+#: templates/core/package_detail.html:24
 msgid "Capacidad"
 msgstr "Capacity"
 
 #: templates/core/experience_detail.html:22
+#: templates/core/package_detail.html:25
 msgid "Lugar"
 msgstr "Location"
 
 #: templates/core/experience_detail.html:27
+#: templates/core/package_detail.html:44
 msgid "Qué incluye"
 msgstr "What's included"
 
-#: templates/core/experience_detail.html:38 templates/partials/card.html:11
+#: templates/core/experience_detail.html:38
+#: templates/core/package_detail.html:53 templates/partials/card.html:11
+#: templates/partials/package_card.html:16
 msgid "Desde"
 msgstr "From"
 
 #: templates/core/experience_detail.html:40
+#: templates/core/package_detail.html:55
 msgid "Precio"
 msgstr "Price"
 
 #: templates/core/experience_detail.html:40
+#: templates/core/package_detail.html:55
 msgid "A medida"
 msgstr "Tailored"
 
 #: templates/core/experience_detail.html:40
+#: templates/core/package_detail.html:55
 msgid "Te enviamos cotización en menos de 24 h"
 msgstr "We'll send you a quote within 24 h"
 
@@ -498,19 +532,31 @@ msgstr "with you"
 msgid "Ver todas"
 msgstr "View all"
 
-#: templates/core/home.html:73
+#: templates/core/home.html:76
+msgid "Todo resuelto,"
+msgstr "All taken care of,"
+
+#: templates/core/home.html:76
+msgid "un solo viaje"
+msgstr "one single trip"
+
+#: templates/core/home.html:78
+msgid "Ver paquetes"
+msgstr "View packages"
+
+#: templates/core/home.html:88
 msgid "Por qué Aqua Brava"
 msgstr "Why Aqua Brava"
 
-#: templates/core/home.html:74
+#: templates/core/home.html:89
 msgid "No vendemos tours."
 msgstr "We don't sell tours."
 
-#: templates/core/home.html:74
+#: templates/core/home.html:89
 msgid "Diseñamos días perfectos."
 msgstr "We design perfect days."
 
-#: templates/core/home.html:75
+#: templates/core/home.html:90
 msgid ""
 "Somos locales. Conocemos el viento, las mareas y los rincones que no "
 "aparecen en las guías. Tú nos dices qué te imaginas, nosotros nos encargamos"
@@ -519,119 +565,119 @@ msgstr ""
 "We're locals. We know the wind, the tides and the spots you won't find in "
 "guidebooks. You tell us what you imagine; we take care of every detail."
 
-#: templates/core/home.html:78
+#: templates/core/home.html:93
 msgid "Concierge personal"
 msgstr "Personal concierge"
 
-#: templates/core/home.html:78
+#: templates/core/home.html:93
 msgid ""
 "Una sola persona coordina todo tu viaje: actividades, traslados y hospedaje."
 msgstr ""
 "One person coordinates your entire trip: activities, transfers and "
 "accommodation."
 
-#: templates/core/home.html:79
+#: templates/core/home.html:94
 msgid "Siempre privado"
 msgstr "Always private"
 
-#: templates/core/home.html:79
+#: templates/core/home.html:94
 msgid ""
 "Sin grupos de desconocidos. Tu experiencia es solo para ti y los tuyos."
 msgstr "No groups of strangers. Your experience is just for you and yours."
 
-#: templates/core/home.html:80
+#: templates/core/home.html:95
 msgid "Seguridad primero"
 msgstr "Safety first"
 
-#: templates/core/home.html:80
+#: templates/core/home.html:95
 msgid ""
 "Instructores capacitados, equipo revisado y protocolos en cada salida al "
 "mar."
 msgstr "Trained instructors, inspected gear and protocols on every outing."
 
-#: templates/core/home.html:81
+#: templates/core/home.html:96
 msgid "Conocimiento local"
 msgstr "Local knowledge"
 
-#: templates/core/home.html:81
+#: templates/core/home.html:96
 msgid "Vivimos aquí. Te llevamos a donde vamos nosotros."
 msgstr "We live here. We take you where we go."
 
-#: templates/core/home.html:89
+#: templates/core/home.html:104
 msgid "Cómo funciona"
 msgstr "How it works"
 
-#: templates/core/home.html:90
+#: templates/core/home.html:105
 msgid "De la idea al mar"
 msgstr "From idea to ocean"
 
-#: templates/core/home.html:90
+#: templates/core/home.html:105
 msgid "en tres pasos"
 msgstr "in three steps"
 
-#: templates/core/home.html:93
+#: templates/core/home.html:108
 msgid "Cuéntanos"
 msgstr "Tell us"
 
-#: templates/core/home.html:93
+#: templates/core/home.html:108
 msgid ""
 "Fechas, quiénes vienen y qué te emociona. Por WhatsApp o con el formulario."
 msgstr ""
 "Dates, who's coming and what excites you. On WhatsApp or through the form."
 
-#: templates/core/home.html:94
+#: templates/core/home.html:109
 msgid "Diseñamos"
 msgstr "We design"
 
-#: templates/core/home.html:94
+#: templates/core/home.html:109
 msgid "Te enviamos una propuesta a la medida con itinerario y precio cerrado."
 msgstr "We send you a tailored proposal with an itinerary and a fixed price."
 
-#: templates/core/home.html:95
+#: templates/core/home.html:110
 msgid "Vives"
 msgstr "You live it"
 
-#: templates/core/home.html:95
+#: templates/core/home.html:110
 msgid "Llegas y todo está listo. Nosotros nos ocupamos del resto."
 msgstr "You arrive and everything is ready. We handle the rest."
 
-#: templates/core/home.html:106
+#: templates/core/home.html:121
 msgid "Antes de venir,"
 msgstr "Before you come,"
 
-#: templates/core/home.html:106
+#: templates/core/home.html:121
 msgid "lo que debes saber"
 msgstr "what you should know"
 
-#: templates/core/home.html:108
+#: templates/core/home.html:123
 msgid "Todas las guías"
 msgstr "All guides"
 
-#: templates/core/home.html:119
+#: templates/core/home.html:134
 msgid "Huéspedes"
 msgstr "Guests"
 
-#: templates/core/home.html:120
+#: templates/core/home.html:135
 msgid "Lo que dicen"
 msgstr "What our guests"
 
-#: templates/core/home.html:120
+#: templates/core/home.html:135
 msgid "de nosotros"
 msgstr "say"
 
-#: templates/core/home.html:138
+#: templates/core/home.html:153
 msgid "Planea tu viaje"
 msgstr "Plan your trip"
 
-#: templates/core/home.html:139
+#: templates/core/home.html:154
 msgid "¿Listo para"
 msgstr "Ready for"
 
-#: templates/core/home.html:139
+#: templates/core/home.html:154
 msgid "el mar?"
 msgstr "the sea?"
 
-#: templates/core/home.html:140
+#: templates/core/home.html:155
 msgid ""
 "Déjanos tus datos y te respondemos con una propuesta personalizada en menos "
 "de 24 horas."
@@ -639,7 +685,94 @@ msgstr ""
 "Leave us your details and we'll reply with a personalized proposal within 24"
 " hours."
 
-#: templates/partials/card.html:11
+#: templates/core/package_detail.html:31
+msgid "Itinerario"
+msgstr "Itinerary"
+
+#: templates/core/package_detail.html:35
+#| msgid "Guías"
+msgid "Día"
+msgstr "Day"
+
+#: templates/core/package_detail.html:47
+msgid ""
+"Precios, fechas y condiciones se confirman al cotizar. Podemos ajustar el "
+"itinerario a tu grupo."
+msgstr ""
+"Prices, dates and terms are confirmed with your quote. We can adapt the "
+"itinerary to your group."
+
+#: templates/core/package_detail.html:66
+msgid "Incluido en el paquete"
+msgstr "Included in the package"
+
+#: templates/core/package_detail.html:66
+#| msgid "experiencias/"
+msgid "Las experiencias"
+msgstr "The experiences"
+
+#: templates/core/package_detail.html:66
+#| msgid "para este viaje"
+msgid "de este viaje"
+msgstr "on this trip"
+
+#: templates/core/package_detail.html:75
+msgid "Otros paquetes"
+msgstr "Other packages"
+
+#: templates/core/package_detail.html:75
+msgid "Más formas de"
+msgstr "More ways to"
+
+#: templates/core/package_detail.html:75
+msgid "vivir la costa"
+msgstr "live the coast"
+
+#: templates/core/package_list.html:4
+msgid ""
+"Paquetes todo incluido en Progreso, Yucatán: hospedaje frente al mar, yate "
+"privado, kitesurf, tours y traslados en un solo viaje."
+msgstr ""
+"All-inclusive packages in Progreso, Yucatán: beachfront stays, private "
+"yacht, kitesurfing, tours and transfers in one trip."
+
+#: templates/core/package_list.html:9
+#| msgid "viaje"
+msgid "Un viaje,"
+msgstr "One trip,"
+
+#: templates/core/package_list.html:9
+msgid "todo resuelto"
+msgstr "all taken care of"
+
+#: templates/core/package_list.html:10
+msgid ""
+"Combinamos hospedaje, experiencias y traslados en itinerarios pensados para "
+"disfrutar sin preocuparte por nada. Todos se pueden ajustar a tus fechas y a"
+" tu grupo."
+msgstr ""
+"We combine accommodation, experiences and transfers into itineraries "
+"designed so you can enjoy without worrying about a thing. All of them can be"
+" adjusted to your dates and group."
+
+#: templates/core/package_list.html:18
+#| msgid "Muy pronto publicaremos nuestras primeras guías."
+msgid "Muy pronto publicaremos nuestros paquetes."
+msgstr "Our packages are coming soon."
+
+#: templates/core/package_list.html:22
+msgid "¿Tienes otra idea en mente?"
+msgstr "Have something else in mind?"
+
+#: templates/core/package_list.html:23
+msgid "Armamos un paquete a la medida con las experiencias que tú elijas."
+msgstr "We'll build a tailored package with the experiences you choose."
+
+#: templates/core/package_list.html:25
+msgid "Diseñar mi paquete"
+msgstr "Design my package"
+
+#: templates/partials/card.html:11 templates/partials/package_card.html:16
 msgid "Cotización a medida"
 msgstr "Tailored quote"
 
@@ -654,3 +787,11 @@ msgstr "Send request"
 #: templates/partials/inquiry_form.html:16
 msgid "Prefiero WhatsApp"
 msgstr "I prefer WhatsApp"
+
+#: templates/partials/package_card.html:8
+msgid "Paquete"
+msgstr "Package"
+
+#: templates/partials/package_card.html:17
+msgid "Ver itinerario"
+msgstr "View itinerary"

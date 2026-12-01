@@ -27,6 +27,7 @@
       <nav class="nav__links" data-menu>
         <a href="{% url 'core:experience_list' %}">{% translate "Experiencias" %}</a>
         {% for c in nav_categories %}<a class="nav__cat" href="{% url 'core:experience_list' %}?categoria={{ c.slug }}">{{ c.name }}</a>{% endfor %}
+        <a href="{% url 'core:package_list' %}">{% translate "Paquetes" %}</a>
         <a href="{% url 'core:guide_list' %}">{% translate "Guías" %}</a>
         <a href="{% url 'core:about' %}">{% translate "Nosotros" %}</a>
         <a href="{% url 'core:contact' %}">{% translate "Contacto" %}</a>
@@ -58,6 +59,7 @@
       </div>
       <div>
         <h4>Aqua Brava</h4>
+        <a href="{% url 'core:package_list' %}">{% translate "Paquetes" %}</a>
         <a href="{% url 'core:guide_list' %}">{% translate "Guías de viaje" %}</a>
         <a href="{% url 'core:about' %}">{% translate "Nosotros" %}</a>
         <a href="{% url 'core:contact' %}">{% translate "Contacto" %}</a>

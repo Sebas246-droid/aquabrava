@@ -1,0 +1,88 @@
+{% extends 'admin/base.html' %}
+{% load i18n %}
+
+{% block title %}Inicio | {{ site_title }}{% endblock %}
+
+{% block branding %}
+  {% include "unfold/helpers/site_branding.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="ab-dash">
+  <header class="ab-hero">
+    <div>
+      <p class="ab-hero__eyebrow">Panel de Aqua Brava</p>
+      <h1 class="ab-hero__title">{{ greeting }}, {{ request.user.first_name|default:request.user.username }}</h1>
+      <p class="ab-hero__sub">Esto es lo que está pasando con tus reservas y tu catálogo.</p>
+    </div>
+    <img src="{% load static %}{% static 'img/logo.svg' %}" alt="" class="ab-hero__logo">
+  </header>
+
+  <section class="ab-kpis">
+    {% for k in kpis %}
+    <a href="{{ k.href }}" class="ab-kpi{% if k.highlight %} ab-kpi--hot{% endif %}">
+      <span class="material-symbols-outlined ab-kpi__icon">{{ k.icon }}</span>
+      <span class="ab-kpi__title">{{ k.title }}</span>
+      <strong class="ab-kpi__value">{{ k.value }}</strong>
+      <span class="ab-kpi__hint">{{ k.hint }}</span>
+    </a>
+    {% endfor %}
+  </section>
+
+  <div class="ab-grid">
+    <section class="ab-card">
+      <div class="ab-card__head">
+        <div>
+          <h2>Últimas solicitudes</h2>
+          <p>Los clientes que pidieron información o cotización.</p>
+        </div>
+        <a href="{% url 'admin:core_inquiry_changelist' %}" class="ab-link">Ver todas <span class="material-symbols-outlined">arrow_forward</span></a>
+      </div>
+      {% if recent_inquiries %}
+      <div class="ab-table-wrap">
+        <table class="ab-table">
+          <thead><tr><th>Cliente</th><th>Interés</th><th>Fecha deseada</th><th>Pers.</th><th>Idioma</th><th>Estatus</th></tr></thead>
+          <tbody>
+            {% for i in recent_inquiries %}
+            <tr onclick="location.href='{{ i.url }}'">
+              <td><a href="{{ i.url }}" class="ab-strong">{{ i.name }}</a><small>{{ i.created|timesince }}</small></td>
+              <td>{{ i.interest }}</td>
+              <td>{{ i.date|date:"d M Y"|default:"—" }}</td>
+              <td>{{ i.guests }}</td>
+              <td><span class="ab-pill">{{ i.lang }}</span></td>
+              <td><span class="ab-status ab-status--{{ i.status_class }}">{{ i.status }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="ab-empty">
+        <span class="material-symbols-outlined">inbox</span>
+        <p>Aún no hay solicitudes. Cuando un cliente llene el formulario del sitio aparecerá aquí.</p>
+      </div>
+      {% endif %}
+    </section>
+
+    <aside class="ab-side">
+      <section class="ab-card">
+        <div class="ab-card__head"><div><h2>Accesos rápidos</h2></div></div>
+        <div class="ab-shortcuts">
+          {% for s in shortcuts %}
+          <a href="{{ s.href }}" class="ab-shortcut"{% if s.href == "/" %} target="_blank"{% endif %}>
+            <span class="material-symbols-outlined">{{ s.icon }}</span>{{ s.title }}
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+      <section class="ab-card ab-card--tip">
+        <span class="material-symbols-outlined">lightbulb</span>
+        <div>
+          <h3>Tip</h3>
+          <p>Escribe cada experiencia, paquete y guía en <b>Español</b> y <b>English</b> usando las pestañas del formulario. Si dejas el inglés vacío, el sitio muestra el español.</p>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+{% endblock %}

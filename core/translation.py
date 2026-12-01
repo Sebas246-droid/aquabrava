@@ -1,7 +1,7 @@
 """Campos que se pueden escribir en español e inglés desde el admin."""
 from modeltranslation.translator import TranslationOptions, register
 
-from .models import Category, Experience, GalleryImage, Guide, GuideFAQ, Testimonial
+from .models import Category, Experience, GalleryImage, Guide, GuideFAQ, Package, PackageDay, Testimonial
 
 
 @register(Category)
@@ -32,3 +32,13 @@ class GuideTR(TranslationOptions):
 @register(GuideFAQ)
 class GuideFAQTR(TranslationOptions):
     fields = ("question", "answer")
+
+
+@register(Package)
+class PackageTR(TranslationOptions):
+    fields = ("title", "subtitle", "summary", "description", "includes", "duration", "capacity")
+
+
+@register(PackageDay)
+class PackageDayTR(TranslationOptions):
+    fields = ("title", "description")

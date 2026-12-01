@@ -4,6 +4,31 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 
+class SiteConfig(models.Model):
+    """Datos de contacto editables desde el panel (un solo registro)."""
+    whatsapp = models.CharField("WhatsApp", max_length=20, blank=True,
+                                help_text="Con lada de país, solo números. Ej. 5219991234567 (52 = México, 1 = celular).")
+    email = models.EmailField("correo de contacto", blank=True)
+    instagram = models.URLField("Instagram", blank=True, default="https://www.instagram.com/aquabrava.mx/")
+    location = models.CharField("ubicación", max_length=80, blank=True, default="Progreso, Yucatán")
+
+    class Meta:
+        verbose_name = "configuración del sitio"
+        verbose_name_plural = "configuración del sitio"
+
+    def __str__(self):
+        return "Configuración del sitio"
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    @classmethod
+    def load(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj
+
+
 class Category(models.Model):
     name = models.CharField("nombre", max_length=80)
     slug = models.SlugField(unique=True)
@@ -23,20 +48,23 @@ class Category(models.Model):
 class Experience(models.Model):
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="experiences", verbose_name="categoría")
     title = models.CharField("título", max_length=140)
-    slug = models.SlugField(unique=True)
+    slug = models.SlugField("dirección web", unique=True, help_text="Se llena sola con el título. Evita cambiarla una vez publicada.")
     subtitle = models.CharField("subtítulo", max_length=200, blank=True)
-    summary = models.TextField("resumen", max_length=400)
+    summary = models.TextField("resumen", max_length=400, help_text="2 o 3 líneas. Se muestra en la tarjeta y al inicio de la página.")
     description = models.TextField("descripción", blank=True)
     highlights = models.TextField("qué incluye", blank=True, help_text="Un elemento por línea")
-    image = models.ImageField("imagen principal", upload_to="experiences/", blank=True)
-    price_from = models.DecimalField("precio desde (MXN)", max_digits=10, decimal_places=0, null=True, blank=True)
-    price_unit = models.CharField("unidad de precio", max_length=40, blank=True, default="por persona")
-    duration = models.CharField("duración", max_length=60, blank=True)
-    capacity = models.CharField("capacidad", max_length=60, blank=True)
+    image = models.ImageField("foto principal", upload_to="experiences/", blank=True,
+                              help_text="Foto horizontal de buena calidad (mínimo 1600 px de ancho). Se usa en la tarjeta y en la portada.")
+    price_from = models.DecimalField("precio desde (MXN)", max_digits=10, decimal_places=0, null=True, blank=True,
+                                     help_text="Solo el número, sin comas ni $. Ej. 3500. Déjalo vacío para mostrar «Cotización a medida».")
+    price_unit = models.CharField("el precio es…", max_length=40, blank=True, default="por persona",
+                                  help_text="Aparece junto al precio. Ej. por persona, por grupo, por noche.")
+    duration = models.CharField("duración", max_length=60, blank=True, help_text="Ej. 3 horas, medio día, por noche.")
+    capacity = models.CharField("capacidad", max_length=60, blank=True, help_text="Ej. 1–2 personas, hasta 12 personas.")
     location = models.CharField("ubicación", max_length=120, blank=True, default="Progreso, Yucatán")
-    is_featured = models.BooleanField("destacada en inicio", default=False)
-    is_active = models.BooleanField("publicada", default=True)
-    order = models.PositiveSmallIntegerField("orden", default=0)
+    is_featured = models.BooleanField("destacada en inicio", default=False, help_text="Aparece en la página principal.")
+    is_active = models.BooleanField("publicada", default=True, help_text="Desmárcala para ocultarla del sitio sin borrarla.")
+    order = models.PositiveSmallIntegerField("orden", default=0, help_text="Número menor = aparece primero.")
     created = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -83,6 +111,58 @@ class Testimonial(models.Model):
         return f"{self.author} — {self.quote[:40]}"
 
 
+class Package(models.Model):
+    """Paquete: varias experiencias combinadas en una sola oferta con itinerario."""
+    title = models.CharField("título", max_length=140)
+    slug = models.SlugField("dirección web", unique=True, help_text="Se llena sola con el título. Evita cambiarla una vez publicado.")
+    subtitle = models.CharField("subtítulo", max_length=200, blank=True)
+    summary = models.TextField("resumen", max_length=400, help_text="2 o 3 líneas. Se muestra en la tarjeta del paquete.")
+    description = models.TextField("descripción", blank=True)
+    includes = models.TextField("qué incluye", blank=True, help_text="Un elemento por línea")
+    cover = models.ImageField("foto de portada", upload_to="packages/", blank=True,
+                              help_text="Foto horizontal de buena calidad (mínimo 1600 px de ancho).")
+    experiences = models.ManyToManyField(Experience, blank=True, related_name="packages", verbose_name="experiencias incluidas",
+                                         help_text="Se muestran al final del paquete para que el cliente las conozca.")
+    duration = models.CharField("duración", max_length=60, blank=True, help_text="Ej. 3 días / 2 noches")
+    capacity = models.CharField("capacidad", max_length=60, blank=True)
+    price_from = models.DecimalField("precio desde (MXN)", max_digits=10, decimal_places=0, null=True, blank=True,
+                                     help_text="Precio total del paquete. Solo el número, ej. 18500. Déjalo vacío para mostrar «Cotización a medida».")
+    is_featured = models.BooleanField("destacado en inicio", default=True, help_text="Aparece en la página principal.")
+    is_active = models.BooleanField("publicado", default=True, help_text="Desmárcalo para ocultarlo del sitio sin borrarlo.")
+    order = models.PositiveSmallIntegerField("orden", default=0, help_text="Número menor = aparece primero.")
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["order", "-created"]
+        verbose_name = "paquete"
+        verbose_name_plural = "paquetes"
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        return reverse("core:package_detail", args=[self.slug])
+
+    @property
+    def include_list(self):
+        return [h.strip() for h in self.includes.splitlines() if h.strip()]
+
+
+class PackageDay(models.Model):
+    package = models.ForeignKey(Package, on_delete=models.CASCADE, related_name="days")
+    day = models.PositiveSmallIntegerField("día", default=1)
+    title = models.CharField("título", max_length=140)
+    description = models.TextField("descripción", blank=True)
+
+    class Meta:
+        ordering = ["day"]
+        verbose_name = "día del itinerario"
+        verbose_name_plural = "itinerario"
+
+    def __str__(self):
+        return f"Día {self.day}: {self.title}"
+
+
 class Inquiry(models.Model):
     class Status(models.TextChoices):
         NEW = "new", "Nueva"
@@ -91,6 +171,7 @@ class Inquiry(models.Model):
         CLOSED = "closed", "Cerrada"
 
     experience = models.ForeignKey(Experience, on_delete=models.SET_NULL, null=True, blank=True, verbose_name=_("experiencia"))
+    package = models.ForeignKey(Package, on_delete=models.SET_NULL, null=True, blank=True, verbose_name=_("paquete"))
     name = models.CharField(_("nombre"), max_length=120)
     email = models.EmailField(_("correo"))
     phone = models.CharField(_("teléfono / WhatsApp"), max_length=40)
@@ -107,15 +188,19 @@ class Inquiry(models.Model):
         verbose_name_plural = "solicitudes de reserva"
 
     def __str__(self):
-        return f"{self.name} · {self.experience or 'General'}"
+        return f"{self.name} · {self.package or self.experience or 'General'}"
+
+    @property
+    def interest(self):
+        return self.package or self.experience
 
 
 class Guide(models.Model):
     """Guías de viaje: contenido útil y permanente que atrae búsquedas y lleva a reservar."""
     title = models.CharField("título", max_length=160)
-    slug = models.SlugField(unique=True)
+    slug = models.SlugField("dirección web", unique=True, help_text="Se llena sola con el título. Evita cambiarla una vez publicada.")
     excerpt = models.TextField("resumen", max_length=300, help_text="Aparece en la tarjeta y en Google si no hay descripción SEO.")
-    cover = models.ImageField("portada", upload_to="guides/", blank=True)
+    cover = models.ImageField("foto de portada", upload_to="guides/", blank=True, help_text="Foto horizontal (mínimo 1600 px de ancho).")
     body = models.TextField(
         "contenido",
         help_text="Texto normal. Usa '## ' al inicio de una línea para un subtítulo y '- ' para listas. Deja una línea vacía entre párrafos.",

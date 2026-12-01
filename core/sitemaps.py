@@ -1,7 +1,7 @@
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 
-from .models import Experience, Guide
+from .models import Experience, Guide, Package
 
 
 class StaticSitemap(Sitemap):
@@ -11,7 +11,7 @@ class StaticSitemap(Sitemap):
     priority = 0.8
 
     def items(self):
-        return ["core:home", "core:experience_list", "core:guide_list", "core:about", "core:contact"]
+        return ["core:home", "core:experience_list", "core:package_list", "core:guide_list", "core:about", "core:contact"]
 
     def location(self, item):
         return reverse(item)
@@ -40,4 +40,14 @@ class GuideSitemap(Sitemap):
         return obj.updated
 
 
-sitemaps = {"static": StaticSitemap, "experiences": ExperienceSitemap, "guides": GuideSitemap}
+class PackageSitemap(Sitemap):
+    i18n = True
+    alternates = True
+    x_default = True
+    priority = 0.9
+
+    def items(self):
+        return Package.objects.filter(is_active=True)
+
+
+sitemaps = {"static": StaticSitemap, "packages": PackageSitemap, "experiences": ExperienceSitemap, "guides": GuideSitemap}

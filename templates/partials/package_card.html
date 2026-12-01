@@ -1,0 +1,20 @@
+{% load humanize i18n aqua %}<a class="pcard reveal" href="{{ p.get_absolute_url }}">
+  <div class="pcard__media">
+    {% if p.cover %}<img src="{{ p.cover.url }}" alt="{{ p.title }}" loading="lazy">
+    {% else %}<div class="pcard__art" aria-hidden="true">{% include "partials/icon.html" with name="sun" %}</div>{% endif %}
+    {% if p.duration %}<span class="pcard__tag">{{ p.duration }}</span>{% endif %}
+  </div>
+  <div class="pcard__body">
+    <span class="eyebrow">{% translate "Paquete" %}{% if p.capacity %} · {{ p.capacity }}{% endif %}</span>
+    <h3>{{ p.title }}</h3>
+    {% if p.subtitle %}<p class="pcard__sub">{{ p.subtitle }}</p>{% endif %}
+    <p>{{ p.summary }}</p>
+    {% if p.include_list %}
+    <ul class="pcard__inc">{% for i in p.include_list|slice:":4" %}<li>{% include "partials/icon.html" with name="check" %}{{ i }}</li>{% endfor %}</ul>
+    {% endif %}
+    <div class="pcard__foot">
+      <span class="pcard__price">{% if p.price_from %}<small>{% translate "Desde" %}</small> ${{ p.price_from|money }} MXN{% else %}{% translate "Cotización a medida" %}{% endif %}</span>
+      <span class="btn btn--dark btn--sm">{% translate "Ver itinerario" %} {% include "partials/icon.html" with name="arrow" %}</span>
+    </div>
+  </div>
+</a>

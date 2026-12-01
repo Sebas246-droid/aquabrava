@@ -25,6 +25,9 @@ ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
 CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")  # ej. https://aquabrava.mx,https://www.aquabrava.mx
 
 INSTALLED_APPS = [
+    "admin_es",  # español para los textos del tema del panel
+    "unfold",  # tema del panel de administración (debe ir antes de admin)
+    "unfold.contrib.filters",
     "modeltranslation",  # debe ir antes de admin
     "django.contrib.admin",
     "django.contrib.auth",
@@ -143,4 +146,86 @@ LOGGING = {
     "disable_existing_loggers": False,
     "handlers": {"console": {"class": "logging.StreamHandler"}},
     "root": {"handlers": ["console"], "level": "INFO"},
+}
+
+
+# --- Panel de administración (Unfold) ---
+from django.templatetags.static import static  # noqa: E402
+from django.urls import reverse_lazy  # noqa: E402
+
+UNFOLD = {
+    "SITE_TITLE": "Aqua Brava",
+    "SITE_HEADER": "Aqua Brava",
+    "SITE_SUBHEADER": "Panel de administración",
+    "SITE_URL": "/",
+    "SITE_ICON": lambda request: static("img/logo.svg"),
+    "SITE_FAVICONS": [{"rel": "icon", "type": "image/svg+xml", "href": lambda request: static("img/logo.svg")}],
+    "SHOW_HISTORY": True,
+    "SHOW_VIEW_ON_SITE": True,
+    "DASHBOARD_CALLBACK": "core.dashboard.dashboard_callback",
+    "STYLES": [lambda request: static("css/admin.css")],
+    "COLORS": {
+        # Neutros cálidos (arena) y primario verde mar, tomados del logo
+        "base": {
+            "50": "#FAF8F4", "100": "#F3EFE7", "200": "#E6E0D4", "300": "#D2CABB", "400": "#A39D90",
+            "500": "#78746A", "600": "#5B5A52", "700": "#45463F", "800": "#2C302B", "900": "#1A201D", "950": "#0E1412",
+        },
+        "primary": {
+            "50": "#EEF6F4", "100": "#D5EBE6", "200": "#ABD6CD", "300": "#7FB8B0", "400": "#4E9A91", "500": "#2E7D78",
+            "600": "#236660", "700": "#1B514C", "800": "#15403B", "900": "#12302A", "950": "#0B1F1A",
+        },
+    },
+    "SIDEBAR": {
+        "show_search": True,
+        "show_all_applications": False,
+        "navigation": [
+            {
+                "title": "General",
+                "items": [
+                    {"title": "Inicio", "icon": "space_dashboard", "link": reverse_lazy("admin:index")},
+                    {"title": "Ver sitio web", "icon": "open_in_new", "link": "/", "active": lambda request: False},
+                ],
+            },
+            {
+                "title": "Ventas",
+                "items": [
+                    {
+                        "title": "Solicitudes de reserva",
+                        "icon": "inbox",
+                        "link": reverse_lazy("admin:core_inquiry_changelist"),
+                        "badge": "core.dashboard.new_inquiries_badge",
+                    },
+                ],
+            },
+            {
+                "title": "Catálogo",
+                "items": [
+                    {"title": "Paquetes", "icon": "luggage", "link": reverse_lazy("admin:core_package_changelist")},
+                    {"title": "Experiencias", "icon": "sailing", "link": reverse_lazy("admin:core_experience_changelist")},
+                    {"title": "Categorías", "icon": "category", "link": reverse_lazy("admin:core_category_changelist")},
+                ],
+            },
+            {
+                "title": "Contenido",
+                "items": [
+                    {"title": "Guías de viaje", "icon": "menu_book", "link": reverse_lazy("admin:core_guide_changelist")},
+                    {"title": "Testimonios", "icon": "reviews", "link": reverse_lazy("admin:core_testimonial_changelist")},
+                ],
+            },
+            {
+                "title": "Ajustes",
+                "items": [
+                    {"title": "Configuración del sitio", "icon": "tune", "link": reverse_lazy("admin:core_siteconfig_changelist")},
+                ],
+            },
+            {
+                "title": "Equipo",
+                "collapsible": True,
+                "items": [
+                    {"title": "Usuarios", "icon": "person", "link": reverse_lazy("admin:auth_user_changelist")},
+                    {"title": "Grupos y permisos", "icon": "group", "link": reverse_lazy("admin:auth_group_changelist")},
+                ],
+            },
+        ],
+    },
 }

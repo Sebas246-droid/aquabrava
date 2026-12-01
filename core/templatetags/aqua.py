@@ -52,3 +52,12 @@ def faq_schema(faqs):
     }
     dumped = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     return mark_safe(f'<script type="application/ld+json">{dumped}</script>')
+
+
+@register.filter
+def money(value):
+    """Precio con formato mexicano: 18500 → 18,500 (igual en español e inglés)."""
+    try:
+        return f"{int(value):,}"
+    except (TypeError, ValueError):
+        return value

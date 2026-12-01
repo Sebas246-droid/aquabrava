@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load humanize i18n aqua %}
+{% block title %}{{ package.title }} · {{ SITE.name }}{% endblock %}
+{% block description %}{{ package.summary }}{% endblock %}
+{% block content %}
+<section class="detail-hero detail-hero--package">
+  <div class="media media--hero media--package">
+    {% if package.cover %}<img src="{{ package.cover.url }}" alt="{{ package.title }}">
+    {% else %}<div class="media__art" aria-hidden="true">{% include "partials/icon.html" with name="sun" %}</div>{% endif %}
+  </div>
+  <div class="detail-hero__shade"></div>
+  <div class="container detail-hero__content">
+    <a href="{% url 'core:package_list' %}" class="eyebrow eyebrow--light">← {% translate "Paquetes" %}</a>
+    <h1 class="h1">{{ package.title }}</h1>
+    {% if package.subtitle %}<p class="lead lead--light"><em>{{ package.subtitle }}</em></p>{% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container detail">
+    <article class="detail__body">
+      <ul class="facts">
+        {% if package.duration %}<li>{% include "partials/icon.html" with name="clock" %}<div><small>{% translate "Duración" %}</small>{{ package.duration }}</div></li>{% endif %}
+        {% if package.capacity %}<li>{% include "partials/icon.html" with name="users" %}<div><small>{% translate "Capacidad" %}</small>{{ package.capacity }}</div></li>{% endif %}
+        <li>{% include "partials/icon.html" with name="pin" %}<div><small>{% translate "Lugar" %}</small>Progreso, Yucatán</div></li>
+      </ul>
+      <p class="lead">{{ package.summary }}</p>
+      {% if package.description %}<div class="prose">{{ package.description|linebreaks }}</div>{% endif %}
+
+      {% if days %}
+      <h3 class="h3">{% translate "Itinerario" %}</h3>
+      <ol class="timeline">
+        {% for d in days %}
+        <li>
+          <span class="timeline__day">{% translate "Día" %} {{ d.day }}</span>
+          <h4>{{ d.title }}</h4>
+          {% if d.description %}<p>{{ d.description|linebreaksbr }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+
+      {% if package.include_list %}
+        <h3 class="h3">{% translate "Qué incluye" %}</h3>
+        <ul class="checks">{% for h in package.include_list %}<li>{% include "partials/icon.html" with name="check" %}{{ h }}</li>{% endfor %}</ul>
+      {% endif %}
+      <p class="note">{% translate "Precios, fechas y condiciones se confirman al cotizar. Podemos ajustar el itinerario a tu grupo." %}</p>
+    </article>
+
+    <aside class="booking" id="reservar">
+      <div class="booking__price">
+        {% if package.price_from %}
+          <small>{% translate "Desde" %}</small><strong>${{ package.price_from|money }}</strong><span>MXN</span>
+        {% else %}
+          <small>{% translate "Precio" %}</small><strong class="booking__quote">{% translate "A medida" %}</strong><span>{% translate "Te enviamos cotización en menos de 24 h" %}</span>
+        {% endif %}
+      </div>
+      {% include "partials/inquiry_form.html" %}
+    </aside>
+  </div>
+</section>
+
+{% if experiences %}
+<section class="section section--ivory">
+  <div class="container">
+    <div class="section__head"><span class="eyebrow">{% translate "Incluido en el paquete" %}</span><h2 class="h2">{% translate "Las experiencias" %} <em>{% translate "de este viaje" %}</em></h2></div>
+    <div class="grid-cards">{% for exp in experiences %}{% include "partials/card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if others %}
+<section class="section">
+  <div class="container">
+    <div class="section__head"><span class="eyebrow">{% translate "Otros paquetes" %}</span><h2 class="h2">{% translate "Más formas de" %} <em>{% translate "vivir la costa" %}</em></h2></div>
+    <div class="packages">{% for p in others %}{% include "partials/package_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

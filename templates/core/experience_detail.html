@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load humanize i18n %}
+{% load humanize i18n aqua %}
 {% block title %}{{ experience.title }} · {{ SITE.name }}{% endblock %}
 {% block description %}{{ experience.summary }}{% endblock %}
 {% block content %}
@@ -35,7 +35,7 @@
     <aside class="booking" id="reservar">
       <div class="booking__price">
         {% if experience.price_from %}
-          <small>{% translate "Desde" %}</small><strong>${{ experience.price_from|floatformat:0|intcomma }}</strong><span>MXN {{ experience.price_unit }}</span>
+          <small>{% translate "Desde" %}</small><strong>${{ experience.price_from|money }}</strong><span>MXN {{ experience.price_unit }}</span>
         {% else %}
           <small>{% translate "Precio" %}</small><strong class="booking__quote">{% translate "A medida" %}</strong><span>{% translate "Te enviamos cotización en menos de 24 h" %}</span>
         {% endif %}

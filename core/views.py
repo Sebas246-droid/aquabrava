@@ -1,20 +1,20 @@
 from urllib.parse import quote
 
-from django.conf import settings
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 
+from .context_processors import site_info
 from .forms import InquiryForm
-from .models import Category, Experience, Guide, Testimonial
+from .models import Category, Experience, Guide, Package, Testimonial
 
 
 def _whatsapp_link(text):
-    return f"https://wa.me/{settings.AQUABRAVA['whatsapp']}?text={quote(text)}"
+    return f"https://wa.me/{site_info()['whatsapp']}?text={quote(text)}"
 
 
-def _handle_inquiry(request, experience=None):
+def _handle_inquiry(request, experience=None, package=None):
     """Procesa el formulario de reserva. Devuelve (form, redirect_or_None)."""
     if request.method == "POST":
         form = InquiryForm(request.POST)
@@ -22,6 +22,8 @@ def _handle_inquiry(request, experience=None):
             inquiry = form.save(commit=False)
             if experience and not inquiry.experience:
                 inquiry.experience = experience
+            if package and not inquiry.package:
+                inquiry.package = package
             inquiry.language = get_language() or "es"
             inquiry.save()
             messages.success(
@@ -31,7 +33,10 @@ def _handle_inquiry(request, experience=None):
             )
             return form, redirect(request.path + "#reservar")
     else:
-        form = InquiryForm(initial={"experience": experience.pk if experience else None})
+        form = InquiryForm(initial={
+            "experience": experience.pk if experience else None,
+            "package": package.pk if package else None,
+        })
     return form, None
 
 
@@ -42,6 +47,7 @@ def home(request):
     return render(request, "core/home.html", {
         "categories": Category.objects.all(),
         "featured": Experience.objects.filter(is_active=True, is_featured=True).select_related("category")[:6],
+        "packages": Package.objects.filter(is_active=True, is_featured=True)[:3],
         "guides": Guide.objects.filter(is_published=True, is_featured=True)[:3],
         "testimonials": Testimonial.objects.filter(is_active=True)[:3],
         "form": form,
@@ -75,6 +81,27 @@ def experience_detail(request, slug):
         "related": related,
         "form": form,
         "wa_link": _whatsapp_link(_("Hola Aqua Brava, me interesa: %(title)s.") % {"title": experience.title}),
+    })
+
+
+def package_list(request):
+    return render(request, "core/package_list.html", {
+        "packages": Package.objects.filter(is_active=True).prefetch_related("days"),
+    })
+
+
+def package_detail(request, slug):
+    package = get_object_or_404(Package, slug=slug, is_active=True)
+    form, response = _handle_inquiry(request, package=package)
+    if response:
+        return response
+    return render(request, "core/package_detail.html", {
+        "package": package,
+        "days": package.days.all(),
+        "experiences": package.experiences.filter(is_active=True).select_related("category"),
+        "others": Package.objects.filter(is_active=True).exclude(pk=package.pk)[:3],
+        "form": form,
+        "wa_link": _whatsapp_link(_("Hola Aqua Brava, me interesa el paquete: %(title)s.") % {"title": package.title}),
     })
 
 

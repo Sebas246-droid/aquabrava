@@ -1,6 +1,6 @@
 {% load i18n %}<form method="post" class="form" novalidate>
   {% csrf_token %}
-  {{ form.experience }}
+  {{ form.experience }}{{ form.package }}
   {% if form.non_field_errors %}<div class="form__error">{{ form.non_field_errors }}</div>{% endif %}
   <div class="form__grid">
     {% for field in form.visible_fields %}

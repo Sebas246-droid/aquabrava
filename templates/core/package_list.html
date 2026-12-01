@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Paquetes" %} · {{ SITE.name }}{% endblock %}
+{% block description %}{% translate "Paquetes todo incluido en Progreso, Yucatán: hospedaje frente al mar, yate privado, kitesurf, tours y traslados en un solo viaje." %}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow eyebrow--light">{% translate "Paquetes" %}</span>
+    <h1 class="h1">{% translate "Un viaje," %} <em>{% translate "todo resuelto" %}</em></h1>
+    <p class="lead lead--light">{% translate "Combinamos hospedaje, experiencias y traslados en itinerarios pensados para disfrutar sin preocuparte por nada. Todos se pueden ajustar a tus fechas y a tu grupo." %}</p>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="container">
+    {% if packages %}
+      <div class="packages">{% for p in packages %}{% include "partials/package_card.html" %}{% endfor %}</div>
+    {% else %}
+      <p class="empty">{% translate "Muy pronto publicaremos nuestros paquetes." %}</p>
+    {% endif %}
+    <aside class="guide-cta" style="margin-top:72px">
+      <div>
+        <h3>{% translate "¿Tienes otra idea en mente?" %}</h3>
+        <p>{% translate "Armamos un paquete a la medida con las experiencias que tú elijas." %}</p>
+      </div>
+      <a href="{% url 'core:contact' %}" class="btn btn--sand">{% translate "Diseñar mi paquete" %} {% include "partials/icon.html" with name="arrow" %}</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

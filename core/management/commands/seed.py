@@ -1,7 +1,7 @@
 """Carga el catálogo inicial de Aqua Brava en español e inglés.  Uso: python manage.py seed"""
 from django.core.management.base import BaseCommand
 
-from core.models import Category, Experience, Guide, GuideFAQ
+from core.models import Category, Experience, Guide, GuideFAQ, Package, PackageDay
 
 # Los valores con dos idiomas van como (español, inglés)
 CATEGORIES = [
@@ -173,6 +173,71 @@ GUIDE_FAQS = [
      ("Sí. Puedes reservar un traslado privado, tomar taxi o app, o ir en autobús desde el centro de Mérida.", "Yes. You can book a private transfer, take a taxi or ride-hailing app, or catch a bus from downtown Mérida.")),
 ]
 
+PACKAGES = [
+    dict(slug="fin-de-semana-aqua-brava", order=1,
+         experiences=["traslado-aeropuerto-merida-progreso", "casa-frente-al-mar", "kitesurf-iniciacion", "yate-atardecer"],
+         title=("Fin de semana Aqua Brava", "Aqua Brava Weekend"),
+         subtitle=("Lo mejor de la costa en tres días", "The best of the coast in three days"),
+         summary=("Casa frente al mar, tu primera clase de kitesurf y un atardecer a bordo de un yate privado. Nosotros te recogemos en el aeropuerto y nos encargamos de todo lo demás.",
+                  "A beachfront house, your first kitesurfing lesson and a sunset aboard a private yacht. We pick you up at the airport and take care of everything else."),
+         description=("El paquete ideal para conocer Progreso: mar, viento y buena vida en un fin de semana sin preocupaciones. Ajustamos horarios a tu vuelo y al viento del día.",
+                      "The perfect introduction to Progreso: sea, wind and good living in a carefree weekend. We adapt the schedule to your flight and the day's wind."),
+         includes=("Traslado aeropuerto – casa – aeropuerto\n2 noches en casa frente al mar\nClase privada de kitesurf\nYate privado al atardecer\nConcierge durante tu estancia",
+                   "Airport – house – airport transfer\n2 nights in a beachfront house\nPrivate kitesurfing lesson\nPrivate sunset yacht\nConcierge throughout your stay"),
+         duration=("3 días / 2 noches", "3 days / 2 nights"), capacity=("Hasta 8 personas", "Up to 8 guests"),
+         days=[
+             (("Llegada al mar", "Arrival by the sea"),
+              ("Te recogemos en el aeropuerto de Mérida y te llevamos a tu casa frente al mar. Tarde libre en la playa y cena recomendada en el malecón.",
+               "We pick you up at Mérida airport and take you to your beachfront house. Free afternoon on the beach and a recommended dinner on the boardwalk.")),
+             (("Viento y golden hour", "Wind and golden hour"),
+              ("Por la mañana, clase privada de kitesurf. Por la tarde zarpamos en yate privado para ver el atardecer sobre el Golfo.",
+               "Private kitesurfing lesson in the morning. In the afternoon we set sail on a private yacht to watch the sunset over the Gulf.")),
+             (("Despedida", "Farewell"),
+              ("Mañana tranquila en la playa y traslado al aeropuerto a la hora de tu vuelo.",
+               "A slow morning on the beach and a transfer to the airport in time for your flight.")),
+         ]),
+    dict(slug="escapada-en-pareja", order=2,
+         experiences=["traslado-aeropuerto-merida-progreso", "casa-frente-al-mar", "yate-atardecer", "tour-cenotes-hacienda"],
+         title=("Escapada en pareja", "Couples escape"),
+         subtitle=("Mar, cenotes y atardeceres para dos", "Sea, cenotes and sunsets for two"),
+         summary=("Cuatro días para desconectarse: casa frente al mar, yate privado al atardecer y un día en cenotes secretos con comida en hacienda.",
+                  "Four days to unplug: a beachfront house, a private sunset yacht and a day at hidden cenotes with lunch at a hacienda."),
+         description=("Pensado para aniversarios, lunas de miel o simplemente para darse un respiro. Podemos agregar detalles como cena privada, decoración o fotógrafo.",
+                      "Designed for anniversaries, honeymoons or simply taking a breather. We can add touches like a private dinner, decorations or a photographer."),
+         includes=("Traslados privados\n3 noches frente al mar\nYate privado al atardecer\nTour de cenotes y hacienda\nDetalle de bienvenida",
+                   "Private transfers\n3 nights by the sea\nPrivate sunset yacht\nCenotes and hacienda tour\nWelcome gift"),
+         duration=("4 días / 3 noches", "4 days / 3 nights"), capacity=("2 personas", "2 guests"),
+         days=[
+             (("Bienvenida", "Welcome"), ("Traslado privado desde el aeropuerto y llegada a la casa. Detalle de bienvenida y tarde libre.",
+                                          "Private transfer from the airport and arrival at the house. Welcome gift and a free afternoon.")),
+             (("Yucatán profundo", "Heart of Yucatán"), ("Día de cenotes poco visitados y comida yucateca en una hacienda restaurada.",
+                                                          "A day of hidden cenotes and Yucatecan lunch at a restored hacienda.")),
+             (("Atardecer en el Golfo", "Sunset on the Gulf"), ("Mañana libre en la playa y por la tarde, yate privado con bebidas y botanas gourmet.",
+                                                                 "Free morning on the beach, then a private yacht with drinks and gourmet bites in the afternoon.")),
+             (("Regreso", "Departure"), ("Desayuno sin prisa y traslado al aeropuerto.", "An unhurried breakfast and transfer to the airport.")),
+         ]),
+    dict(slug="semana-de-kitesurf", order=3,
+         experiences=["traslado-aeropuerto-merida-progreso", "casa-frente-al-mar", "kitesurf-iniciacion", "kitesurf-downwinder"],
+         title=("Semana de kitesurf", "Kitesurf week"),
+         subtitle=("De tus primeros vuelos a navegar solo", "From your first flights to riding on your own"),
+         summary=("Una semana entera para aprender o mejorar tu kitesurf con clases diarias, hospedaje frente al spot y un downwinder para cerrar.",
+                  "A full week to learn or level up your kitesurfing with daily lessons, accommodation by the spot and a downwinder to finish."),
+         description=("Programamos las clases según el pronóstico de viento para aprovechar cada día. Ideal para principiantes que quieren salir navegando y para riders que buscan progresar.",
+                      "We schedule lessons around the wind forecast to make the most of every day. Ideal for beginners who want to ride independently and riders looking to progress."),
+         includes=("Traslados aeropuerto\n6 noches frente al mar\nClases privadas de kitesurf\nEquipo completo\nDownwinder con lancha de apoyo\nFotos y video de tu progreso",
+                   "Airport transfers\n6 nights by the sea\nPrivate kitesurfing lessons\nFull gear\nDownwinder with support boat\nPhotos and video of your progress"),
+         duration=("7 días / 6 noches", "7 days / 6 nights"), capacity=("1–4 riders", "1–4 riders"),
+         days=[
+             (("Llegada y evaluación", "Arrival and assessment"), ("Traslado desde el aeropuerto, instalación y charla de seguridad y nivel con tu instructor.",
+                                                                  "Airport transfer, check-in and a safety and level briefing with your instructor.")),
+             (2, ("Clases según el viento", "Lessons with the wind"), ("Del día 2 al 5: sesiones diarias de kitesurf según el viento: control de cometa, waterstart y primeros bordes. Tardes libres para descansar o explorar.",
+                                                           "Daily kitesurfing sessions based on the wind: kite control, waterstart and first tacks. Free afternoons to rest or explore.")),
+             (6, ("Downwinder", "Downwinder"), ("Cierre de la semana con una travesía a favor del viento acompañados por lancha de apoyo.",
+                                             "Close out the week with a downwind journey escorted by a support boat.")),
+             (7, ("Regreso", "Departure"), ("Traslado al aeropuerto con tus fotos y videos de la semana.", "Transfer to the airport with your photos and videos from the week.")),
+         ]),
+]
+
 
 def tr(obj_kwargs, field, pair):
     obj_kwargs[f"{field}_es"], obj_kwargs[f"{field}_en"] = pair
@@ -217,6 +282,26 @@ class Command(BaseCommand):
             tr(f, "answer", a)
             GuideFAQ.objects.create(**f)
 
+        for pk in PACKAGES:
+            pk = dict(pk)
+            slug, days, exp_slugs = pk.pop("slug"), pk.pop("days"), pk.pop("experiences")
+            d = {"order": pk.pop("order"), "is_featured": True}
+            for field, pair in pk.items():
+                tr(d, field, pair)
+            package, _ = Package.objects.update_or_create(slug=slug, defaults=d)
+            package.experiences.set([exps[x] for x in exp_slugs])
+            package.days.all().delete()
+            for n, entry in enumerate(days, start=1):
+                if len(entry) == 3:  # (número de día, título, descripción)
+                    n, title, desc = entry
+                else:
+                    title, desc = entry
+                day = {"package": package, "day": n}
+                tr(day, "title", title)
+                tr(day, "description", desc)
+                PackageDay.objects.create(**day)
+
         self.stdout.write(self.style.SUCCESS(
-            f"Listo: {Category.objects.count()} categorías, {Experience.objects.count()} experiencias, {Guide.objects.count()} guías."
+            f"Listo: {Category.objects.count()} categorías, {Experience.objects.count()} experiencias, "
+            f"{Package.objects.count()} paquetes, {Guide.objects.count()} guías."
         ))

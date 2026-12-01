@@ -1,0 +1,506 @@
+#
+msgid ""
+msgstr ""
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Select record"
+msgstr "Seleccionar registro"
+
+msgid "Select action"
+msgstr "Seleccionar acción"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Collapse"
+msgstr "Contraer"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Value"
+msgstr "Valor"
+
+msgid "Default"
+msgstr "Predeterminado"
+
+msgid "Current file"
+msgstr "Archivo actual"
+
+msgid "Reset to default"
+msgstr "Restablecer"
+
+msgid "All"
+msgstr "Todos"
+
+msgid " By %(filter_title)s "
+msgstr " Por %(filter_title)s "
+
+msgid "Yes"
+msgstr "Sí"
+
+msgid "No"
+msgstr "No"
+
+msgid "From"
+msgstr "Desde"
+
+msgid "To"
+msgstr "Hasta"
+
+msgid "Date from"
+msgstr "Fecha desde"
+
+msgid "Time"
+msgstr "Hora"
+
+msgid "Date to"
+msgstr "Fecha hasta"
+
+msgid "Not enough data."
+msgstr "No hay datos suficientes."
+
+msgid "Add new item"
+msgstr "Agregar elemento"
+
+msgid "Paragraph"
+msgstr "Párrafo"
+
+msgid "Underlined"
+msgstr "Subrayado"
+
+msgid "Bold"
+msgstr "Negritas"
+
+msgid "Italic"
+msgstr "Cursiva"
+
+msgid "Strike"
+msgstr "Tachado"
+
+msgid "Link"
+msgstr "Enlace"
+
+msgid "Heading"
+msgstr "Encabezado"
+
+msgid "Quote"
+msgstr "Cita"
+
+msgid "Unordered list"
+msgstr "Lista"
+
+msgid "Ordered list"
+msgstr "Lista numerada"
+
+msgid "Undo"
+msgstr "Deshacer"
+
+msgid "Redo"
+msgstr "Rehacer"
+
+msgid "Enter an URL"
+msgstr "Escribe una URL"
+
+msgid "Unlink"
+msgstr "Quitar enlace"
+
+msgid "Group"
+msgstr "Grupo"
+
+msgid "Permissions"
+msgstr "Permisos"
+
+msgid "User"
+msgstr "Usuario"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Export"
+msgstr "Exportar"
+
+msgid "Import"
+msgstr "Importar"
+
+msgid "Submit"
+msgstr "Enviar"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Update"
+msgstr "Actualizar"
+
+msgid "Action"
+msgstr "Acción"
+
+msgid "Comment"
+msgstr "Comentario"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Select action to run"
+msgstr "Selecciona una acción"
+
+msgid ""
+"Raw passwords are not stored, so there is no way to see this user’s "
+"password, but you can change the password using <a href=\"{}\" class=\"text-"
+"primary-600 dark:text-primary-500\">this form</a>."
+msgstr ""
+"Las contraseñas no se guardan en texto plano, así que no es posible ver la "
+"contraseña de este usuario, pero puedes cambiarla con <a href=\"{}\" "
+"class=\"text-primary-600 dark:text-primary-500\">este formulario</a>."
+
+msgid ""
+"Items must be selected in order to perform actions on them. No items have "
+"been changed."
+msgstr ""
+"Selecciona al menos un elemento para aplicar la acción. No se cambió nada."
+
+msgid "Select value"
+msgstr "Selecciona un valor"
+
+msgid "Run the selected action"
+msgstr "Ejecutar la acción seleccionada"
+
+msgid "Run"
+msgstr "Aplicar"
+
+msgid "Click here to select the objects across all pages"
+msgstr ""
+"Haz clic aquí para seleccionar todos los registros de todas las páginas"
+
+msgid "Select all %(total_count)s %(module_name)s"
+msgstr "Seleccionar los %(total_count)s %(module_name)s"
+
+msgid "Clear selection"
+msgstr "Limpiar selección"
+
+msgid "Django site admin"
+msgstr "Administración"
+
+msgid "Models in the %(name)s application"
+msgstr "Secciones de %(name)s"
+
+msgid "You don’t have permission to view or edit anything."
+msgstr "No tienes permiso para ver ni editar nada."
+
+msgid "After you've created a user, you’ll be able to edit more user options."
+msgstr "Después de crear el usuario podrás editar más opciones."
+
+msgid "Enter a new password for the user <strong>%(username)s</strong>."
+msgstr ""
+"Escribe una nueva contraseña para el usuario <strong>%(username)s</strong>."
+
+msgid "Change password"
+msgstr "Cambiar contraseña"
+
+msgid "History"
+msgstr "Historial"
+
+msgid "View on site"
+msgstr "Ver en el sitio"
+
+msgid ""
+"Are you sure you want to delete the %(object_name)s \"%(escaped_object)s\"? "
+"All of the following related items will be deleted:"
+msgstr ""
+"¿Seguro que quieres eliminar %(object_name)s «%(escaped_object)s»? También "
+"se eliminarán estos elementos relacionados:"
+
+msgid "Objects"
+msgstr "Registros"
+
+msgid ""
+"Are you sure you want to delete the selected %(objects_name)s? All of the "
+"following objects and their related items will be deleted:"
+msgstr ""
+"¿Seguro que quieres eliminar los %(objects_name)s seleccionados? Se "
+"eliminarán estos registros y sus elementos relacionados:"
+
+msgid "Summary"
+msgstr "Resumen"
+
+msgid "Welcome back to"
+msgstr "Bienvenido de nuevo a"
+
+msgid ""
+"You are authenticated as %(username)s, but are not authorized to access this"
+" page. Would you like to login to a different account?"
+msgstr ""
+"Iniciaste sesión como %(username)s, pero no tienes acceso a esta página. "
+"¿Quieres entrar con otra cuenta?"
+
+msgid "Log in"
+msgstr "Entrar"
+
+msgid "Forgotten your password or username?"
+msgstr "¿Olvidaste tu usuario o contraseña?"
+
+msgid ""
+"This object doesn’t have a change history. It probably wasn’t added via this"
+" admin site."
+msgstr "Este registro no tiene historial de cambios."
+
+msgid "Show all"
+msgstr "Ver todos"
+
+msgid "Type to search"
+msgstr "Buscar…"
+
+msgid "Save and continue editing"
+msgstr "Guardar y seguir editando"
+
+msgid "Save and view"
+msgstr "Guardar y ver"
+
+msgid "Save and add another"
+msgstr "Guardar y agregar otro"
+
+msgid "Save as new"
+msgstr "Guardar como nuevo"
+
+msgid "You have been successfully logged out from the administration"
+msgstr "Cerraste sesión correctamente"
+
+msgid "Thanks for spending some quality time with the web site today."
+msgstr "Gracias por tu visita."
+
+msgid "Log in again"
+msgstr "Entrar de nuevo"
+
+msgid "Your password was changed."
+msgstr "Tu contraseña se cambió."
+
+msgid ""
+"Please enter your old password, for security’s sake, and then enter your new"
+" password twice so we can verify you typed it in correctly."
+msgstr ""
+"Por seguridad, escribe tu contraseña actual y después la nueva dos veces."
+
+msgid "No data"
+msgstr "Sin datos"
+
+msgid "View site"
+msgstr "Ver sitio"
+
+msgid "Log out"
+msgstr "Cerrar sesión"
+
+msgid "Add %(name)s"
+msgstr "Agregar %(name)s"
+
+msgid "All applications"
+msgstr "Todas las secciones"
+
+msgid "View"
+msgstr "Ver"
+
+msgid "Change"
+msgstr "Editar"
+
+msgid "Add"
+msgstr "Agregar"
+
+msgid "Unknown"
+msgstr "Desconocido"
+
+msgid "True"
+msgstr "Sí"
+
+msgid "False"
+msgstr "No"
+
+msgid "Apply Filters"
+msgstr "Aplicar filtros"
+
+msgid "Hide counts"
+msgstr "Ocultar conteos"
+
+msgid "Show counts"
+msgstr "Mostrar conteos"
+
+msgid "Clear all filters"
+msgstr "Quitar filtros"
+
+msgid "Filters"
+msgstr "Filtros"
+
+msgid "Toggle sorting"
+msgstr "Cambiar orden"
+
+msgid "Remove from sorting"
+msgstr "Quitar del orden"
+
+msgid "Sorting priority: %(priority_number)s"
+msgstr "Prioridad de orden: %(priority_number)s"
+
+msgid "Navigate"
+msgstr "Navegar"
+
+msgid "Select"
+msgstr "Seleccionar"
+
+msgid "Clear"
+msgstr "Limpiar"
+
+msgid "Recent searches"
+msgstr "Búsquedas recientes"
+
+msgid "Nothing matched your search"
+msgstr "No hay resultados para tu búsqueda"
+
+msgid "No, take me back"
+msgstr "No, regresar"
+
+msgid "Yes, I’m sure"
+msgstr "Sí, estoy seguro"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Record picture"
+msgstr "Imagen"
+
+msgid "This item will be deleted."
+msgstr "Este elemento se eliminará."
+
+msgid "Click to cancel"
+msgstr "Clic para cancelar"
+
+msgid "No results found"
+msgstr "No se encontraron resultados"
+
+msgid "This page yielded into no results."
+msgstr "Esta página no tiene resultados."
+
+msgid "Reset filters"
+msgstr "Quitar filtros"
+
+msgid "Image preview"
+msgstr "Vista previa"
+
+msgid "Click to download"
+msgstr "Clic para descargar"
+
+msgid "Go back"
+msgstr "Regresar"
+
+msgid "Recent actions"
+msgstr "Acciones recientes"
+
+msgid "Unknown content"
+msgstr "Contenido desconocido"
+
+msgid "Please correct the error below."
+msgid_plural "Please correct the errors below."
+msgstr[0] "Corrige el error de abajo."
+msgstr[1] "Corrige los errores de abajo."
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "Search apps and models..."
+msgstr "Buscar en el panel…"
+
+msgid "Available shortcuts"
+msgstr "Atajos de teclado"
+
+msgid "Global shortcuts"
+msgstr "Atajos generales"
+
+msgid "Open command tool"
+msgstr "Abrir búsqueda"
+
+msgid "Open shortcuts list"
+msgstr "Ver atajos"
+
+msgid "Toggle sidebar"
+msgstr "Mostrar/ocultar menú"
+
+msgid "Toggle dark/light mode"
+msgstr "Modo claro/oscuro"
+
+msgid "Changelist shortcuts"
+msgstr "Atajos del listado"
+
+msgid "Toggle filter"
+msgstr "Mostrar/ocultar filtros"
+
+msgid "Create new record"
+msgstr "Crear registro"
+
+msgid "Command tool shortcuts"
+msgstr "Atajos de búsqueda"
+
+msgid "Open selection"
+msgstr "Abrir selección"
+
+msgid "Open selection in new tab"
+msgstr "Abrir en otra pestaña"
+
+msgid "Django administration"
+msgstr "Administración"
+
+msgid "Home"
+msgstr "Inicio"
+
+msgid "General"
+msgstr "General"
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Dark"
+msgstr "Oscuro"
+
+msgid "System"
+msgstr "Sistema"
+
+msgid "Return to site"
+msgstr "Volver al sitio"
+
+msgid "%(counter)s result"
+msgid_plural "%(counter)s results"
+msgstr[0] "%(counter)s resultado"
+msgstr[1] "%(counter)s resultados"
+
+msgid "%(full_result_count)s total"
+msgstr "%(full_result_count)s en total"
+
+msgid "Choose file to upload"
+msgstr "Elegir archivo"
+
+msgid "Toggle password visibility"
+msgstr "Mostrar/ocultar contraseña"
+
+msgid "Change selected %(model)s"
+msgstr "Editar %(model)s seleccionado"
+
+msgid "Add another %(model)s"
+msgstr "Agregar otro %(model)s"
+
+msgid "View selected %(model)s"
+msgstr "Ver %(model)s seleccionado"
+
+msgid "Delete selected %(model)s"
+msgstr "Eliminar %(model)s seleccionado"
+
+msgid "Add row"
+msgstr "Agregar fila"
+
+msgid "Welcome"
+msgstr "Bienvenido"
+
+msgid "Select all objects on this page for an action"
+msgstr "Seleccionar todos los registros de esta página"
+
+msgid "Date"
+msgstr "Fecha"

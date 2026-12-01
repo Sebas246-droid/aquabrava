@@ -1,4 +1,4 @@
-{% load humanize i18n %}<a class="card reveal" href="{{ exp.get_absolute_url }}">
+{% load humanize i18n aqua %}<a class="card reveal" href="{{ exp.get_absolute_url }}">
   {% include "partials/media.html" with exp=exp ratio="tall" %}
   <div class="card__overlay">
     <span class="eyebrow eyebrow--light">{{ exp.category.name }}</span>
@@ -8,7 +8,7 @@
       {% if exp.capacity %}<span>{{ exp.capacity }}</span>{% endif %}
     </p>
     <span class="card__price">
-      {% if exp.price_from %}{% translate "Desde" %} ${{ exp.price_from|floatformat:0|intcomma }} MXN{% else %}{% translate "Cotización a medida" %}{% endif %}
+      {% if exp.price_from %}{% translate "Desde" %} ${{ exp.price_from|money }} MXN{% else %}{% translate "Cotización a medida" %}{% endif %}
       {% include "partials/icon.html" with name="arrow" %}
     </span>
   </div>

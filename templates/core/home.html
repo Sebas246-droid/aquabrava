@@ -67,6 +67,21 @@
 </section>
 {% endif %}
 
+{% if packages %}
+<section class="section">
+  <div class="container">
+    <div class="section__head section__head--split">
+      <div>
+        <span class="eyebrow">{% translate "Paquetes" %}</span>
+        <h2 class="h2">{% translate "Todo resuelto," %}<br><em>{% translate "un solo viaje" %}</em></h2>
+      </div>
+      <a href="{% url 'core:package_list' %}" class="link-arrow">{% translate "Ver paquetes" %} {% include "partials/icon.html" with name="arrow" %}</a>
+    </div>
+    <div class="packages">{% for p in packages %}{% include "partials/package_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
 <section class="section section--dark manifesto">
   <div class="container manifesto__grid">
     <div class="reveal">

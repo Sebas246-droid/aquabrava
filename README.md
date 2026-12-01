@@ -15,11 +15,21 @@ python manage.py runserver 8765
 - Español en `/`, inglés en `/en/` (con URLs traducidas: `/en/experiences/`, `/en/guides/`…).
 - **Contenido** (experiencias, guías, categorías, testimonios): en `/admin` cada registro tiene pestañas **ES / EN**. Si un campo en inglés queda vacío, se muestra el español.
 - **Textos fijos del diseño**: `locale/en/LC_MESSAGES/django.po`. Después de editarlo: `python manage.py compilemessages -i .venv`.
-- Si agregas textos nuevos en las plantillas: `python manage.py makemessages -l en -i ".venv/*"`, traduce y compila.
+- Si agregas textos nuevos en las plantillas: `python manage.py makemessages -l en -i ".venv/*" -i "admin_es/*"`, traduce y compila.
 
 ## Guías
 `/admin` → Guías. En el contenido: `## ` al inicio de una línea = subtítulo, `- ` = lista, línea vacía = párrafo nuevo.
 Cada guía tiene preguntas frecuentes (Google las puede mostrar en resultados), campos SEO y experiencias relacionadas para vender al final.
+
+## Panel de administración
+`/admin` usa el tema **Unfold** con los colores de la marca:
+- **Inicio**: resumen de solicitudes nuevas, del mes y confirmadas, últimas solicitudes y accesos rápidos.
+- **Solicitudes de reserva**: estatus con colores, filtros, botón para responder por WhatsApp y acciones para marcar varias como contactadas, confirmadas o cerradas.
+- **Paquetes, experiencias y guías**: formulario en pestañas **Español / English / Ajustes**, más itinerario, galería o preguntas frecuentes en su propia pestaña.
+- Los textos del tema en español están en `admin_es/locale/es/LC_MESSAGES/django.po`.
+
+## Paquetes
+`/admin` → Paquetes. Si dejas el precio vacío, el sitio muestra «Cotización a medida». El itinerario se captura día por día y las experiencias incluidas se muestran al final del paquete.
 
 ## Qué editar
 - **WhatsApp / correo**: `AQUABRAVA` en `config/settings.py` (o variables `AQUABRAVA_WHATSAPP`, `AQUABRAVA_EMAIL`).
