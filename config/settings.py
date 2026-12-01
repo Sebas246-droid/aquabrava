@@ -127,6 +127,10 @@ SERVE_MEDIA = DEBUG or os.environ.get("DJANGO_SERVE_MEDIA", "1") == "1"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+# Después de iniciar sesión (aunque se entre directo a /admin/login/) ir al panel
+LOGIN_URL = "/admin/login/"
+LOGIN_REDIRECT_URL = "/admin/"
+
 # --- Datos de la marca (edítalos o ponlos como variables de entorno) ---
 AQUABRAVA = {
     "name": "Aqua Brava",
