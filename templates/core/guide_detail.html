@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load i18n aqua %}
+{% block title %}{{ guide.seo_title|default:guide.title }} · {{ SITE.name }}{% endblock %}
+{% block description %}{{ guide.seo_description|default:guide.excerpt }}{% endblock %}
+{% block head %}{% if faqs %}{% faq_schema faqs %}{% endif %}{% endblock %}
+{% block content %}
+<section class="page-hero page-hero--guide">
+  <div class="container container--narrow">
+    <a href="{% url 'core:guide_list' %}" class="eyebrow eyebrow--light">← {% translate "Guías de viaje" %}</a>
+    <h1 class="h1">{{ guide.title }}</h1>
+    <p class="lead lead--light">{{ guide.excerpt }}</p>
+    <p class="guide-meta">{% blocktranslate count n=guide.reading_minutes %}{{ n }} min de lectura{% plural %}{{ n }} min de lectura{% endblocktranslate %} · {% translate "Actualizada" %} {{ guide.updated|date:"F Y" }}</p>
+  </div>
+</section>
+
+{% if guide.cover %}<div class="container container--narrow guide-cover"><img src="{{ guide.cover.url }}" alt="{{ guide.title }}"></div>{% endif %}
+
+<section class="section section--tight">
+  <div class="container container--narrow">
+    <article class="article">{{ guide.body|guide_body }}</article>
+
+    {% if faqs %}
+    <div class="faqs">
+      <h2 class="h3">{% translate "Preguntas frecuentes" %}</h2>
+      {% for f in faqs %}
+      <details class="faq"{% if forloop.first %} open{% endif %}>
+        <summary>{{ f.question }}</summary>
+        <p>{{ f.answer|linebreaksbr }}</p>
+      </details>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <aside class="guide-cta">
+      <div>
+        <h3>{% translate "¿Te ayudamos a organizarlo?" %}</h3>
+        <p>{% translate "Escríbenos y armamos tu viaje: traslados, hospedaje y experiencias." %}</p>
+      </div>
+      <a href="{{ wa_link }}" target="_blank" rel="noopener" class="btn btn--sand">{% include "partials/icon.html" with name="whatsapp" %} {% translate "Hablar por WhatsApp" %}</a>
+    </aside>
+  </div>
+</section>
+
+{% if experiences %}
+<section class="section section--ivory">
+  <div class="container">
+    <div class="section__head"><span class="eyebrow">{% translate "Reserva directo" %}</span><h2 class="h2">{% translate "Experiencias" %} <em>{% translate "para este viaje" %}</em></h2></div>
+    <div class="grid-cards">{% for exp in experiences %}{% include "partials/card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if more %}
+<section class="section">
+  <div class="container">
+    <div class="section__head"><span class="eyebrow">{% translate "Sigue leyendo" %}</span><h2 class="h2">{% translate "Más" %} <em>{% translate "guías" %}</em></h2></div>
+    <div class="grid-guides">{% for g in more %}{% include "partials/guide_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

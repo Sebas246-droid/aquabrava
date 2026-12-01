@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="#E9CFA6" aria-label="Aqua Brava">
+  <!-- Aproximación del isotipo. Reemplaza este archivo por el logo oficial (logo.svg o cambia la ruta en base.html). -->
+  <path d="M86 18A48 48 0 1 0 104 84 40 40 0 1 1 86 18z"/>
+  <path d="M44 96c2-20 4-38 3-54h4c1 16 0 34-2 54z" fill="#0B1F1A" opacity=".0"/>
+  <path d="M46 98c3-18 5-36 4-56l3 .5c1 19-1 37-3 55.5z"/>
+  <path d="M51 42c-8-8-20-9-27-3 9-2 18 0 27 3zM51 42c-4-11-14-17-23-15 9 3 16 8 23 15zM51 42c3-11 12-17 22-16-9 3-16 9-22 16zM51 42c8-6 20-6 27 0-9-1-18-1-27 0zM51 42c-1-9 3-17 9-20-4 6-7 13-9 20z"/>
+  <path d="M74 36h22c6 0 8-7 3-9-3-1-6 1-5 4M78 42h14c4 0 5 4 2 5" fill="none" stroke="#E9CFA6" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M60 98c0-10 4-16 9-19 1-5 3-8 6-8 3 0 4 3 3 5 2 2 3 6 2 9l2 13z"/>
+  <path d="M28 100c18-4 44-4 62 0-18 2-44 2-62 0z"/>
+</svg>

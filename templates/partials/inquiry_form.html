@@ -1,0 +1,18 @@
+{% load i18n %}<form method="post" class="form" novalidate>
+  {% csrf_token %}
+  {{ form.experience }}
+  {% if form.non_field_errors %}<div class="form__error">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="form__grid">
+    {% for field in form.visible_fields %}
+      <label class="field{% if field.name == 'message' %} field--full{% endif %}{% if field.errors %} field--error{% endif %}">
+        <span>{{ field.label }}</span>
+        {{ field }}
+        {% for e in field.errors %}<small>{{ e }}</small>{% endfor %}
+      </label>
+    {% endfor %}
+  </div>
+  <div class="form__actions">
+    <button type="submit" class="btn btn--sand">{% translate "Enviar solicitud" %} {% include "partials/icon.html" with name="arrow" %}</button>
+    {% if wa_link %}<a href="{{ wa_link }}" target="_blank" rel="noopener" class="btn btn--ghost">{% include "partials/icon.html" with name="whatsapp" %} {% translate "Prefiero WhatsApp" %}</a>{% endif %}
+  </div>
+</form>

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load humanize i18n %}
+{% block title %}{{ experience.title }} · {{ SITE.name }}{% endblock %}
+{% block description %}{{ experience.summary }}{% endblock %}
+{% block content %}
+<section class="detail-hero">
+  {% include "partials/media.html" with exp=experience ratio="hero" %}
+  <div class="detail-hero__shade"></div>
+  <div class="container detail-hero__content">
+    <a href="{% url 'core:experience_list' %}?categoria={{ experience.category.slug }}" class="eyebrow eyebrow--light">← {{ experience.category.name }}</a>
+    <h1 class="h1">{{ experience.title }}</h1>
+    {% if experience.subtitle %}<p class="lead lead--light"><em>{{ experience.subtitle }}</em></p>{% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container detail">
+    <article class="detail__body">
+      <ul class="facts">
+        {% if experience.duration %}<li>{% include "partials/icon.html" with name="clock" %}<div><small>{% translate "Duración" %}</small>{{ experience.duration }}</div></li>{% endif %}
+        {% if experience.capacity %}<li>{% include "partials/icon.html" with name="users" %}<div><small>{% translate "Capacidad" %}</small>{{ experience.capacity }}</div></li>{% endif %}
+        {% if experience.location %}<li>{% include "partials/icon.html" with name="pin" %}<div><small>{% translate "Lugar" %}</small>{{ experience.location }}</div></li>{% endif %}
+      </ul>
+      <p class="lead">{{ experience.summary }}</p>
+      {% if experience.description %}<div class="prose">{{ experience.description|linebreaks }}</div>{% endif %}
+      {% if experience.highlight_list %}
+        <h3 class="h3">{% translate "Qué incluye" %}</h3>
+        <ul class="checks">{% for h in experience.highlight_list %}<li>{% include "partials/icon.html" with name="check" %}{{ h }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if experience.gallery.all %}
+        <div class="gallery">{% for g in experience.gallery.all %}<img src="{{ g.image.url }}" alt="{{ g.caption|default:experience.title }}" loading="lazy">{% endfor %}</div>
+      {% endif %}
+    </article>
+
+    <aside class="booking" id="reservar">
+      <div class="booking__price">
+        {% if experience.price_from %}
+          <small>{% translate "Desde" %}</small><strong>${{ experience.price_from|floatformat:0|intcomma }}</strong><span>MXN {{ experience.price_unit }}</span>
+        {% else %}
+          <small>{% translate "Precio" %}</small><strong class="booking__quote">{% translate "A medida" %}</strong><span>{% translate "Te enviamos cotización en menos de 24 h" %}</span>
+        {% endif %}
+      </div>
+      {% include "partials/inquiry_form.html" %}
+    </aside>
+  </div>
+</section>
+
+{% if related %}
+<section class="section section--ivory">
+  <div class="container">
+    <div class="section__head"><span class="eyebrow">{% translate "También te puede gustar" %}</span><h2 class="h2">{% translate "Más en" %} <em>{{ experience.category.name }}</em></h2></div>
+    <div class="grid-cards">{% for exp in related %}{% include "partials/card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Contacto" %} · {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow eyebrow--light">{% translate "Contacto" %}</span>
+    <h1 class="h1">{% translate "Hablemos de tu" %} <em>{% translate "viaje" %}</em></h1>
+    <p class="lead lead--light">{% translate "Respondemos en menos de 24 horas. Si tienes prisa, escríbenos por WhatsApp." %}</p>
+  </div>
+</section>
+<section class="section" id="reservar">
+  <div class="container contact">
+    <aside class="contact__info">
+      <a href="{{ wa_link }}" target="_blank" rel="noopener" class="contact__item">{% include "partials/icon.html" with name="whatsapp" %}<div><small>WhatsApp</small>{% translate "Escríbenos ahora" %}</div></a>
+      <a href="mailto:{{ SITE.email }}" class="contact__item">{% include "partials/icon.html" with name="concierge" %}<div><small>{% translate "Correo" %}</small>{{ SITE.email }}</div></a>
+      <a href="{{ SITE.instagram }}" target="_blank" rel="noopener" class="contact__item">{% include "partials/icon.html" with name="instagram" %}<div><small>Instagram</small>@aquabrava.mx</div></a>
+      <div class="contact__item">{% include "partials/icon.html" with name="pin" %}<div><small>{% translate "Base" %}</small>{{ SITE.location }}</div></div>
+    </aside>
+    <div class="contact__form">{% include "partials/inquiry_form.html" %}</div>
+  </div>
+</section>
+{% endblock %}

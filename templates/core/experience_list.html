@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load humanize i18n %}
+{% block title %}{% translate "Experiencias" %} · {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow eyebrow--light">{% translate "Experiencias" %}</span>
+    <h1 class="h1">{% translate "Elige tu próxima" %} <em>{% translate "historia" %}</em></h1>
+    <p class="lead lead--light">{% translate "Todas nuestras experiencias son privadas y se pueden combinar entre sí." %}</p>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="container">
+    <nav class="filters">
+      <a href="{% url 'core:experience_list' %}" class="chip{% if not current %} is-active{% endif %}">{% translate "Todas" %}</a>
+      {% for c in categories %}
+      <a href="?categoria={{ c.slug }}" class="chip{% if current == c.slug %} is-active{% endif %}">{% include "partials/icon.html" with name=c.icon %}{{ c.name }}</a>
+      {% endfor %}
+    </nav>
+    {% if experiences %}
+      <div class="grid-cards">{% for exp in experiences %}{% include "partials/card.html" %}{% endfor %}</div>
+    {% else %}
+      {% url 'core:contact' as contact_url %}
+      <p class="empty">{% blocktranslate %}Pronto agregaremos experiencias en esta categoría. <a href="{{ contact_url }}">Escríbenos</a> y la diseñamos para ti.{% endblocktranslate %}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

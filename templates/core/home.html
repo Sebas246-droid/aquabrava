@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% load static humanize i18n %}
+{% block body_class %}page-home{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero__sky" aria-hidden="true">
+    <div class="hero__moon"></div>
+    <div class="hero__glow"></div>
+  </div>
+  <div class="container hero__content">
+    <span class="eyebrow eyebrow--light reveal">Progreso · Yucatán · México</span>
+    <h1 class="hero__title reveal">{% translate "El mar de Yucatán," %}<br><em>{% translate "a tu manera." %}</em></h1>
+    <p class="hero__lead reveal">{% translate "Kitesurf, yates privados, aguas abiertas y casas frente al mar. Diseñamos cada experiencia a la medida para que solo te ocupes de vivirla." %}</p>
+    <div class="hero__actions reveal">
+      <a href="{% url 'core:experience_list' %}" class="btn btn--sand">{% translate "Explorar experiencias" %} {% include "partials/icon.html" with name="arrow" %}</a>
+      <a href="{{ wa_link }}" target="_blank" rel="noopener" class="btn btn--ghost">{% include "partials/icon.html" with name="whatsapp" %} {% translate "Planear por WhatsApp" %}</a>
+    </div>
+  </div>
+  <svg class="hero__waves" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+    <path class="w1" d="M0 90 C240 40 480 140 720 90 S1200 40 1440 90 V180 H0Z"/>
+    <path class="w2" d="M0 120 C240 80 480 160 720 120 S1200 80 1440 120 V180 H0Z"/>
+    <path class="w3" d="M0 150 C240 120 480 175 720 150 S1200 120 1440 150 V180 H0Z"/>
+  </svg>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    {% for i in "12" %}{% for c in categories %}<span>{{ c.name }}</span><i>✦</i>{% endfor %}{% endfor %}
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">{% translate "Nuestros servicios" %}</span>
+      <h2 class="h2">{% translate "Cinco formas de vivir" %}<br><em>{% translate "la costa yucateca" %}</em></h2>
+    </div>
+    <div class="cats">
+      {% for c in categories %}
+      <a href="{% url 'core:experience_list' %}?categoria={{ c.slug }}" class="cat reveal">
+        <span class="cat__num">0{{ forloop.counter }}</span>
+        <span class="cat__icon">{% include "partials/icon.html" with name=c.icon %}</span>
+        <h3>{{ c.name }}</h3>
+        <p>{{ c.tagline }}</p>
+        <span class="cat__link">{% translate "Ver" %} {% include "partials/icon.html" with name="arrow" %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if featured %}
+<section class="section section--ivory">
+  <div class="container">
+    <div class="section__head section__head--split">
+      <div>
+        <span class="eyebrow">{% translate "Experiencias destacadas" %}</span>
+        <h2 class="h2">{% translate "Momentos que se quedan" %}<br><em>{% translate "contigo" %}</em></h2>
+      </div>
+      <a href="{% url 'core:experience_list' %}" class="link-arrow">{% translate "Ver todas" %} {% include "partials/icon.html" with name="arrow" %}</a>
+    </div>
+    <div class="grid-cards">
+      {% for exp in featured %}{% include "partials/card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section--dark manifesto">
+  <div class="container manifesto__grid">
+    <div class="reveal">
+      <span class="eyebrow eyebrow--light">{% translate "Por qué Aqua Brava" %}</span>
+      <h2 class="h2 h2--light">{% translate "No vendemos tours." %}<br><em>{% translate "Diseñamos días perfectos." %}</em></h2>
+      <p class="lead lead--light">{% translate "Somos locales. Conocemos el viento, las mareas y los rincones que no aparecen en las guías. Tú nos dices qué te imaginas, nosotros nos encargamos de cada detalle." %}</p>
+    </div>
+    <ul class="pillars">
+      <li class="reveal">{% include "partials/icon.html" with name="concierge" %}<div><h4>{% translate "Concierge personal" %}</h4><p>{% translate "Una sola persona coordina todo tu viaje: actividades, traslados y hospedaje." %}</p></div></li>
+      <li class="reveal">{% include "partials/icon.html" with name="users" %}<div><h4>{% translate "Siempre privado" %}</h4><p>{% translate "Sin grupos de desconocidos. Tu experiencia es solo para ti y los tuyos." %}</p></div></li>
+      <li class="reveal">{% include "partials/icon.html" with name="shield" %}<div><h4>{% translate "Seguridad primero" %}</h4><p>{% translate "Instructores capacitados, equipo revisado y protocolos en cada salida al mar." %}</p></div></li>
+      <li class="reveal">{% include "partials/icon.html" with name="compass" %}<div><h4>{% translate "Conocimiento local" %}</h4><p>{% translate "Vivimos aquí. Te llevamos a donde vamos nosotros." %}</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head section__head--center">
+      <span class="eyebrow">{% translate "Cómo funciona" %}</span>
+      <h2 class="h2">{% translate "De la idea al mar" %}<br><em>{% translate "en tres pasos" %}</em></h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><span>I</span><h4>{% translate "Cuéntanos" %}</h4><p>{% translate "Fechas, quiénes vienen y qué te emociona. Por WhatsApp o con el formulario." %}</p></li>
+      <li class="reveal"><span>II</span><h4>{% translate "Diseñamos" %}</h4><p>{% translate "Te enviamos una propuesta a la medida con itinerario y precio cerrado." %}</p></li>
+      <li class="reveal"><span>III</span><h4>{% translate "Vives" %}</h4><p>{% translate "Llegas y todo está listo. Nosotros nos ocupamos del resto." %}</p></li>
+    </ol>
+  </div>
+</section>
+
+{% if guides %}
+<section class="section section--ivory">
+  <div class="container">
+    <div class="section__head section__head--split">
+      <div>
+        <span class="eyebrow">{% translate "Guías de viaje" %}</span>
+        <h2 class="h2">{% translate "Antes de venir," %}<br><em>{% translate "lo que debes saber" %}</em></h2>
+      </div>
+      <a href="{% url 'core:guide_list' %}" class="link-arrow">{% translate "Todas las guías" %} {% include "partials/icon.html" with name="arrow" %}</a>
+    </div>
+    <div class="grid-guides">{% for g in guides %}{% include "partials/guide_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if testimonials %}
+<section class="section{% if not guides %} section--ivory{% endif %}">
+  <div class="container">
+    <div class="section__head section__head--center">
+      <span class="eyebrow">{% translate "Huéspedes" %}</span>
+      <h2 class="h2">{% translate "Lo que dicen" %} <em>{% translate "de nosotros" %}</em></h2>
+    </div>
+    <div class="quotes">
+      {% for t in testimonials %}
+      <figure class="quote reveal">
+        <div class="quote__stars">{% for s in "12345"|make_list|slice:t.rating %}{% include "partials/icon.html" with name="star" %}{% endfor %}</div>
+        <blockquote>“{{ t.quote }}”</blockquote>
+        <figcaption>{{ t.author }}{% if t.origin %} <span>· {{ t.origin }}</span>{% endif %}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section--dark cta" id="reservar">
+  <div class="container cta__grid">
+    <div>
+      <span class="eyebrow eyebrow--light">{% translate "Planea tu viaje" %}</span>
+      <h2 class="h2 h2--light">{% translate "¿Listo para" %}<br><em>{% translate "el mar?" %}</em></h2>
+      <p class="lead lead--light">{% translate "Déjanos tus datos y te respondemos con una propuesta personalizada en menos de 24 horas." %}</p>
+    </div>
+    {% include "partials/inquiry_form.html" %}
+  </div>
+</section>
+{% endblock %}

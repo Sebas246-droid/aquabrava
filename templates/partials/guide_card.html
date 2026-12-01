@@ -1,0 +1,12 @@
+{% load i18n %}<a class="gcard reveal" href="{{ g.get_absolute_url }}">
+  <div class="gcard__media">
+    {% if g.cover %}<img src="{{ g.cover.url }}" alt="{{ g.title }}" loading="lazy">
+    {% else %}<div class="gcard__art" aria-hidden="true">{% include "partials/icon.html" with name="compass" %}</div>{% endif %}
+  </div>
+  <div class="gcard__body">
+    <span class="eyebrow">{% blocktranslate count n=g.reading_minutes %}{{ n }} min de lectura{% plural %}{{ n }} min de lectura{% endblocktranslate %}</span>
+    <h3>{{ g.title }}</h3>
+    <p>{{ g.excerpt }}</p>
+    <span class="link-arrow">{% translate "Leer guía" %} {% include "partials/icon.html" with name="arrow" %}</span>
+  </div>
+</a>

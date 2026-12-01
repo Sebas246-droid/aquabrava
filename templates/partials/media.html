@@ -1,0 +1,11 @@
+{# Imagen de la experiencia o, si aún no hay foto, un fondo de marca por categoría #}
+<div class="media media--{{ exp.category.slug }}{% if ratio %} media--{{ ratio }}{% endif %}">
+  {% if exp.image %}
+    <img src="{{ exp.image.url }}" alt="{{ exp.title }}" loading="lazy">
+  {% else %}
+    <div class="media__art" aria-hidden="true">
+      {% include "partials/icon.html" with name=exp.category.icon %}
+      <svg class="media__waves" viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M0 40 Q50 20 100 40 T200 40 T300 40 T400 40 V80 H0Z"/><path d="M0 55 Q50 38 100 55 T200 55 T300 55 T400 55 V80 H0Z"/></svg>
+    </div>
+  {% endif %}
+</div>

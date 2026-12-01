@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Guías de viaje" %} · {{ SITE.name }}{% endblock %}
+{% block description %}{% translate "Guías prácticas para planear tu viaje a Progreso y la costa de Yucatán: cómo llegar, cuándo venir y qué hacer." %}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow eyebrow--light">{% translate "Guías de viaje" %}</span>
+    <h1 class="h1">{% translate "Todo lo que necesitas" %} <em>{% translate "antes de venir" %}</em></h1>
+    <p class="lead lead--light">{% translate "Consejos de gente local para planear tu viaje a la costa de Yucatán." %}</p>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="container">
+    {% if guides %}
+      <div class="grid-guides">{% for g in guides %}{% include "partials/guide_card.html" %}{% endfor %}</div>
+    {% else %}
+      <p class="empty">{% translate "Muy pronto publicaremos nuestras primeras guías." %}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

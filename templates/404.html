@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}404 · {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="page-hero" style="min-height:80vh;display:flex;align-items:center">
+  <div class="container">
+    <span class="eyebrow eyebrow--light">404</span>
+    <h1 class="h1">{% translate "Esta ola" %} <em>{% translate "ya pasó" %}</em></h1>
+    <p class="lead lead--light">{% translate "La página que buscas no existe o cambió de lugar." %}</p>
+    <a href="{% url 'core:home' %}" class="btn btn--sand" style="margin-top:24px">{% translate "Volver al inicio" %} {% include "partials/icon.html" with name="arrow" %}</a>
+  </div>
+</section>
+{% endblock %}

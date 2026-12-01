@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static i18n %}
+{% block title %}{% translate "Nosotros" %} · {{ SITE.name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow eyebrow--light">{% translate "Nosotros" %}</span>
+    <h1 class="h1">{% translate "Gente de mar," %} <em>{% translate "de Yucatán" %}</em></h1>
+  </div>
+</section>
+<section class="section">
+  <div class="container about">
+    <div class="about__mark reveal"><img src="{% static 'img/logo.svg' %}" alt="Aqua Brava"></div>
+    <div class="reveal">
+      <span class="eyebrow">{% translate "Nuestra historia" %}</span>
+      <h2 class="h2">{% translate "La luna, la palma," %}<br><em>{% translate "el viento y el jaguar" %}</em></h2>
+      <div class="prose">
+        <p>{% translate "Aqua Brava nace en Progreso, Yucatán, de la pasión por el mar y por compartirlo. Nuestro símbolo lo resume: la luna que marca las mareas, la palma de la costa, el viento que mueve las cometas y el jaguar, guardián de esta tierra." %}</p>
+        <p>{% translate "Hoy ofrecemos clases de kitesurf, entrenamientos en aguas abiertas, tours por el Yucatán profundo, renta de yates y casas frente al mar. Todo con la misma idea: experiencias privadas, cuidadas al detalle y con el ritmo tranquilo de la costa." %}</p>
+      </div>
+      <a href="{% url 'core:contact' %}" class="btn btn--dark">{% translate "Planea con nosotros" %} {% include "partials/icon.html" with name="arrow" %}</a>
+    </div>
+  </div>
+</section>
+<section class="section section--dark">
+  <div class="container values">
+    <div class="reveal"><span class="values__n">01</span><h4>{% translate "Respeto al mar" %}</h4><p>{% translate "Operamos con prácticas responsables y cuidamos los ecosistemas costeros que nos dan vida." %}</p></div>
+    <div class="reveal"><span class="values__n">02</span><h4>{% translate "Hospitalidad yucateca" %}</h4><p>{% translate "Te recibimos como en casa: cálidos, atentos y sin prisa." %}</p></div>
+    <div class="reveal"><span class="values__n">03</span><h4>{% translate "Detalle obsesivo" %}</h4><p>{% translate "Del equipo al itinerario, cada pieza está pensada para que no tengas que pensar en nada." %}</p></div>
+  </div>
+</section>
+{% endblock %}
