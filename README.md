@@ -43,8 +43,8 @@ El proyecto `aquabrava` en Railway tiene tres piezas:
 - **Postgres**: base de datos (`DATABASE_URL=${{Postgres.DATABASE_URL}}`).
 - **web-volume**: disco persistente montado en `/data`; las fotos del panel se guardan en `/data/media`.
 
-`railway.json` define el despliegue:
-1. **Al iniciar**: `migrate` → `deploy_setup` (carga contenido inicial solo si la base está vacía y crea el superusuario de `DJANGO_SUPERUSER_*` si no existe) → `collectstatic` → Gunicorn. Todo es idempotente.
+`railway.json` y `gunicorn.conf.py` definen el despliegue:
+1. **Al iniciar** (`gunicorn.conf.py`, antes de aceptar tráfico): `migrate` → `deploy_setup` (carga contenido inicial solo si la base está vacía y crea el superusuario de `DJANGO_SUPERUSER_*` si no existe) → `collectstatic`. Todo es idempotente y funciona con cualquier comando de inicio que empiece con `gunicorn`.
 2. **Healthcheck**: `/healthz/`.
 
 Variables del servicio web: `DATABASE_URL`, `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, `DJANGO_MEDIA_ROOT=/data/media`, `DJANGO_SUPERUSER_*`.
