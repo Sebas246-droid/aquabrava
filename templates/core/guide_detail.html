@@ -3,6 +3,7 @@
 {% block title %}{{ guide.seo_title|default:guide.title }} · {{ SITE.name }}{% endblock %}
 {% block description %}{{ guide.seo_description|default:guide.excerpt }}{% endblock %}
 {% block head %}{% if faqs %}{% faq_schema faqs %}{% endif %}{% endblock %}
+{% block admin_edit %}<a href="{% url 'admin:core_guide_change' guide.pk %}" class="staff-bar__btn staff-bar__btn--edit">Editar esta página</a>{% endblock %}
 {% block content %}
 <section class="page-hero page-hero--guide">
   <div class="container container--narrow">

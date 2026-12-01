@@ -2,6 +2,7 @@
 {% load humanize i18n aqua %}
 {% block title %}{{ package.title }} · {{ SITE.name }}{% endblock %}
 {% block description %}{{ package.summary }}{% endblock %}
+{% block admin_edit %}<a href="{% url 'admin:core_package_change' package.pk %}" class="staff-bar__btn staff-bar__btn--edit">Editar esta página</a>{% endblock %}
 {% block content %}
 <section class="detail-hero detail-hero--package">
   <div class="media media--hero media--package">

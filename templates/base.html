@@ -74,9 +74,16 @@
     </div>
     <div class="container footer__bottom">
       <span>© {% now "Y" %} {{ SITE.name }}. {% translate "Todos los derechos reservados." %}</span>
-      <span>{% translate "Hecho en Yucatán, México" %}</span>
+      <span>{% translate "Hecho en Yucatán, México" %} · <a href="{% url 'admin:index' %}" class="footer__staff" rel="nofollow">{% translate "Acceso equipo" %}</a></span>
     </div>
   </footer>
+
+  {% if user.is_staff %}
+  <div class="staff-bar" role="navigation" aria-label="Equipo">
+    <a href="{% url 'admin:index' %}" class="staff-bar__btn">{% include "partials/icon.html" with name="concierge" %} Panel</a>
+    {% block admin_edit %}{% endblock %}
+  </div>
+  {% endif %}
 
   <a href="https://wa.me/{{ SITE.whatsapp }}" class="wa-float" target="_blank" rel="noopener" aria-label="{% translate 'Escríbenos por WhatsApp' %}">
     {% include "partials/icon.html" with name="whatsapp" %}

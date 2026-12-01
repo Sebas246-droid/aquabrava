@@ -446,3 +446,14 @@ a.contact__item:hover { border-color: var(--sea-500); transform: translateX(4px)
   .pcard h3 { font-size: 32px; }
 }
 @media (max-width: 640px) { .pcard__inc { grid-template-columns: 1fr; } }
+
+/* ---------- Acceso del equipo ---------- */
+.footer__staff { opacity: .7; border-bottom: 1px solid transparent; }
+.footer__staff:hover { opacity: 1; border-bottom-color: currentColor; }
+.staff-bar { position: fixed; left: 24px; bottom: 24px; z-index: 45; display: flex; gap: 8px; padding: 6px; border-radius: 999px; background: rgba(11,31,26,.92); backdrop-filter: blur(10px); box-shadow: 0 18px 40px -12px rgba(7,21,18,.55); border: 1px solid var(--line-light); }
+.staff-bar__btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--ivory); transition: background .2s; }
+.staff-bar__btn:hover { background: rgba(255,255,255,.08); }
+.staff-bar__btn .icon { width: 18px; height: 18px; color: var(--sand); }
+.staff-bar__btn--edit { background: var(--sand); color: var(--green-900); }
+.staff-bar__btn--edit:hover { background: var(--sand-200); }
+@media (max-width: 640px) { .staff-bar { left: 12px; bottom: 16px; } .staff-bar__btn { padding: 9px 13px; } }
