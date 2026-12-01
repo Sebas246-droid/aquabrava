@@ -37,14 +37,19 @@ Cada guía tiene preguntas frecuentes (Google las puede mostrar en resultados), 
 - **Solicitudes de reserva**: `/admin` → "Solicitudes de reserva" (incluye el idioma del cliente).
 - **Sitemap para Google**: `/sitemap.xml` (dar de alta en Google Search Console al publicar).
 
-## Producción
-Funciona en cualquier servidor con Python 3.12 (Render, Railway, un VPS, etc.).
+## Producción (Railway)
+El proyecto `aquabrava` en Railway tiene tres piezas:
+- **web**: este repositorio. Cada push a `main` despliega solo.
+- **Postgres**: base de datos (`DATABASE_URL=${{Postgres.DATABASE_URL}}`).
+- **web-volume**: disco persistente montado en `/data`; las fotos del panel se guardan en `/data/media`.
 
-1. Variables de entorno: ver `.env.example` (`DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`, `DATABASE_URL`, `AQUABRAVA_WHATSAPP`…).
-2. Comando de build: `./build.sh` (instala, `collectstatic`, `migrate`, carga contenido inicial la primera vez y crea el superusuario si defines `DJANGO_SUPERUSER_*`).
-3. Comando de inicio: `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT` (ya está en `Procfile`).
-4. **Fotos subidas desde el admin**: necesitan un disco persistente; apunta `DJANGO_MEDIA_ROOT` a él (ej. `/data/media`). Sin disco persistente se borran en cada deploy.
-5. Base de datos: usa PostgreSQL (`DATABASE_URL`). SQLite solo para local.
-6. Al tener dominio: da de alta `https://tudominio/sitemap.xml` en Google Search Console.
+`railway.json` define el despliegue:
+1. **Pre-deploy**: `migrate` + `deploy_setup` (carga contenido inicial solo si la base está vacía y crea el superusuario de `DJANGO_SUPERUSER_*` si no existe).
+2. **Inicio**: `collectstatic` + Gunicorn.
+3. **Healthcheck**: `/healthz/`.
 
-Los archivos estáticos se sirven con WhiteNoise (comprimidos y con caché); las traducciones compiladas (`.mo`) van en el repo.
+Variables del servicio web: `DATABASE_URL`, `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, `DJANGO_MEDIA_ROOT=/data/media`, `DJANGO_SUPERUSER_*`.
+El dominio `*.up.railway.app` se agrega solo a `ALLOWED_HOSTS`. Con dominio propio agrega
+`DJANGO_ALLOWED_HOSTS=aquabrava.mx,www.aquabrava.mx` y `DJANGO_CSRF_TRUSTED_ORIGINS=https://aquabrava.mx,https://www.aquabrava.mx`.
+
+Después de publicar: da de alta `https://tudominio/sitemap.xml` en Google Search Console.
