@@ -44,9 +44,8 @@ El proyecto `aquabrava` en Railway tiene tres piezas:
 - **web-volume**: disco persistente montado en `/data`; las fotos del panel se guardan en `/data/media`.
 
 `railway.json` define el despliegue:
-1. **Pre-deploy**: `migrate` + `deploy_setup` (carga contenido inicial solo si la base está vacía y crea el superusuario de `DJANGO_SUPERUSER_*` si no existe).
-2. **Inicio**: `collectstatic` + Gunicorn.
-3. **Healthcheck**: `/healthz/`.
+1. **Al iniciar**: `migrate` → `deploy_setup` (carga contenido inicial solo si la base está vacía y crea el superusuario de `DJANGO_SUPERUSER_*` si no existe) → `collectstatic` → Gunicorn. Todo es idempotente.
+2. **Healthcheck**: `/healthz/`.
 
 Variables del servicio web: `DATABASE_URL`, `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, `DJANGO_MEDIA_ROOT=/data/media`, `DJANGO_SUPERUSER_*`.
 El dominio `*.up.railway.app` se agrega solo a `ALLOWED_HOSTS`. Con dominio propio agrega

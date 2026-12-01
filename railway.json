@@ -4,10 +4,9 @@
     "builder": "RAILPACK"
   },
   "deploy": {
-    "preDeployCommand": ["python manage.py migrate --noinput && python manage.py deploy_setup"],
-    "startCommand": "sh -c 'python manage.py collectstatic --noinput && gunicorn config.wsgi:application --workers 3 --timeout 60 --access-logfile - --error-logfile -'",
+    "startCommand": "sh -c 'python manage.py migrate --noinput && python manage.py deploy_setup && python manage.py collectstatic --noinput && gunicorn config.wsgi:application --workers 3 --timeout 60 --access-logfile - --error-logfile -'",
     "healthcheckPath": "/healthz/",
-    "healthcheckTimeout": 120,
+    "healthcheckTimeout": 180,
     "restartPolicyType": "ON_FAILURE",
     "restartPolicyMaxRetries": 5
   }
